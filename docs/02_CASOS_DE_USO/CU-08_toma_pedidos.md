@@ -4,7 +4,7 @@ titulo: "CU-08: Toma y Gestión de Pedidos (Comandas)"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-008|RF-008]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-08|ACT-08]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-08|SEC-08]]"
-tablas_relacionadas: [`pedido`, `detalle_pedido`, `mesa`, `producto`, `insumo`, `producto_insumo`]
+tablas_relacionadas: [\"pedido\", \"detalle_pedido\", \"mesa\", \"producto\", \"insumo\", \"producto_insumo\"]
 actor_principal: "Mesero"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `pedido`, `detalle_pedido`, `mesa`, `producto`, `insumo`, `producto_insumo` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Mesero(["🧑‍🍳 Mesero"])
+    subgraph Sistema ["Límite del Sistema: PostRant (POS Salón)"]
+        CU08(["(CU-08: Toma y Gestión de Pedidos)"])
+        CU06Receta(["(CU-06: Deducción de Insumos por Receta)"])
+        CU08 -.->|&laquo;include&raquo;| CU06Receta
+    end
+    Mesero --> CU08
+```
 
 ## 1. Precondiciones
 La mesa de destino debe estar en estado `disponible` (o con pedido abierto si es una adición) y el mesero debe estar autenticado.

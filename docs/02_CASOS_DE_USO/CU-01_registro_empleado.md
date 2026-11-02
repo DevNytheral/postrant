@@ -4,7 +4,7 @@ titulo: "CU-01: Registro y Gestión de Empleados"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-001|RF-001]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-01|ACT-01]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-01|SEC-01]]"
-tablas_relacionadas: [`empleado`, `rol`]
+tablas_relacionadas: [\"empleado\", \"rol\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,20 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas**      | `empleado`, `rol`                      |                                           |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Seguridad)"]
+        CU01(["(CU-01: Registro y Gestión de Empleados)"])
+    end
+    Admin --> CU01
+```
 
 ## 1. Precondiciones
 El Administrador debe haber iniciado sesión con credenciales válidas.

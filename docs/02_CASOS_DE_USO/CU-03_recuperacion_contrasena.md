@@ -4,7 +4,7 @@ titulo: "CU-03: Recuperación de Contraseña"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-003|RF-003]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-03|ACT-03]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-03|SEC-03]]"
-tablas_relacionadas: [`empleado`, `password_reset_tokens`]
+tablas_relacionadas: [\"empleado\", \"password_reset_tokens\"]
 actor_principal: "Empleado"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `empleado`, `password_reset_tokens` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Emp(["👤 Empleado (Cualquier Rol)"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Seguridad)"]
+        CU03(["(CU-03: Recuperación Segura de Contraseña)"])
+        MailSvc[("📧 Servicio de Correo SMTP")]
+    end
+    Emp --> CU03
+    CU03 --> MailSvc
+```
 
 ## 1. Precondiciones
 El empleado debe conocer el correo electrónico corporativo registrado.

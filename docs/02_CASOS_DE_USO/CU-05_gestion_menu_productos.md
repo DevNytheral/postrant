@@ -4,7 +4,7 @@ titulo: "CU-05: Gestión de Menú, Categorías y Productos"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-005|RF-005]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-05|ACT-05]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-05|SEC-05]]"
-tablas_relacionadas: [`categoria`, `producto`]
+tablas_relacionadas: [\"categoria\", \"producto\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,20 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `categoria`, `producto` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Catálogo)"]
+        CU05(["(CU-05: Gestión de Menú y Productos)"])
+    end
+    Admin --> CU05
+```
 
 ## 1. Precondiciones
 El Administrador debe estar autenticado.

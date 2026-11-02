@@ -4,7 +4,7 @@ titulo: "CU-07: Gestión de Proveedores y Compras de Abastecimiento"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-007|RF-007]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-07|ACT-07]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-07|SEC-07]]"
-tablas_relacionadas: [`proveedor`, `compra`, `detalle_compra`, `insumo`]
+tablas_relacionadas: [\"proveedor\", \"compra\", \"detalle_compra\", \"insumo\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `proveedor`, `compra`, `detalle_compra`, `insumo` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Compras)"]
+        CU07(["(CU-07: Gestión de Proveedores y Compras)"])
+        CU06Insumos(["(Actualizar Stock Insumos)"])
+        CU07 -.->|&laquo;include&raquo;| CU06Insumos
+    end
+    Admin --> CU07
+```
 
 ## 1. Precondiciones
 El Administrador debe tener a mano la factura física o electrónica del proveedor.

@@ -4,7 +4,7 @@ titulo: "CU-09: Monitoreo en Vivo de Mesas y Pedidos"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-009|RF-009]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-09|ACT-09]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-09|SEC-09]]"
-tablas_relacionadas: [`mesa`, `pedido`]
+tablas_relacionadas: [\"mesa\", \"pedido\"]
 actor_principal: "Mesero, Administrador, Cajero"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,24 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `mesa`, `pedido` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Mesero(["🧑‍🍳 Mesero"])
+    Admin(["🧑‍💼 Administrador"])
+    Cajero(["🧑‍💻 Cajero"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Monitoreo)"]
+        CU09(["(CU-09: Monitoreo en Vivo de Mesas y Pedidos)"])
+    end
+    Mesero --> CU09
+    Admin --> CU09
+    Cajero --> CU09
+```
 
 ## 1. Precondiciones
 El usuario debe tener una sesión activa con permisos de lectura en salón.

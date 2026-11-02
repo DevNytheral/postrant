@@ -4,7 +4,7 @@ titulo: "CU-14: Predicción de Consumo y Sugerencia de Stock (IA)"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-014|RF-014]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-14|ACT-14]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-14|SEC-14]]"
-tablas_relacionadas: [`prediccion_ia`, `insumo`, `detalle_pedido`, `compra`]
+tablas_relacionadas: [\"prediccion_ia\", \"insumo\", \"detalle_pedido\", \"compra\"]
 actor_principal: "Administrador, Motor Analítico IA"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `prediccion_ia`, `insumo`, `detalle_pedido`, `compra` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    MotorIA(["⚙️ Motor Analítico IA"])
+    subgraph Sistema ["Límite del Sistema: PostRant (IA Predictiva)"]
+        CU14(["(CU-14: Predicción de Consumo y Sugerencia de Stock)"])
+    end
+    Admin --> CU14
+    MotorIA --> CU14
+```
 
 ## 1. Precondiciones
 El sistema debe tener un historial acumulado de ventas de por lo menos 14 días para garantizar significancia estadística.

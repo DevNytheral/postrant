@@ -4,7 +4,7 @@ titulo: "CU-10: Facturación y Liquidación de Pagos"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-010|RF-010]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-10|ACT-10]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-10|SEC-10]]"
-tablas_relacionadas: [`pago`, `pedido`, `mesa`]
+tablas_relacionadas: [\"pago\", \"pedido\", \"mesa\"]
 actor_principal: "Cajero"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `pago`, `pedido`, `mesa` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Cajero(["🧑‍💻 Cajero"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Facturación)"]
+        CU10(["(CU-10: Facturación y Liquidación de Pagos)"])
+        CU08Cierre(["(CU-08: Cierre de Comanda y Liberar Mesa)"])
+        CU10 -.->|&laquo;include&raquo;| CU08Cierre
+    end
+    Cajero --> CU10
+```
 
 ## 1. Precondiciones
 El pedido debe estar en estado `en_cuenta` (o solicitado para pago) con sus ítems consolidados.

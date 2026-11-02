@@ -4,7 +4,7 @@ titulo: "CU-06: Gestión de Insumos y Recetas (Fichas Técnicas)"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-006|RF-006]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-06|ACT-06]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-06|SEC-06]]"
-tablas_relacionadas: [`insumo`, `producto_insumo`]
+tablas_relacionadas: [\"insumo\", \"producto_insumo\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,20 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `insumo`, `producto_insumo` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Producción)"]
+        CU06(["(CU-06: Gestión de Insumos y Recetas)"])
+    end
+    Admin --> CU06
+```
 
 ## 1. Precondiciones
 Deben existir insumos y productos creados previamente.

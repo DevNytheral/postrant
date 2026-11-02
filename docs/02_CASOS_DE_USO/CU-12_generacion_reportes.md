@@ -4,7 +4,7 @@ titulo: "CU-12: Generación de Reportes Operativos y Financieros"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-012|RF-012]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-12|ACT-12]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-12|SEC-12]]"
-tablas_relacionadas: [`pedido`, `detalle_pedido`, `pago`, `producto`, `empleado`]
+tablas_relacionadas: [\"pedido\", \"detalle_pedido\", \"pago\", \"producto\", \"empleado\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,20 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `pedido`, `detalle_pedido`, `pago`, `producto`, `empleado` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (BI y Reportes)"]
+        CU12(["(CU-12: Generación de Reportes Financieros)"])
+    end
+    Admin --> CU12
+```
 
 ## 1. Precondiciones
 El Administrador debe estar autenticado y deben existir órdenes pagadas en el sistema.

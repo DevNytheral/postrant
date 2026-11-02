@@ -4,7 +4,7 @@ titulo: "CU-13: Exportación y Descarga de Reportes"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-013|RF-013]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-13|ACT-13]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-13|SEC-13]]"
-tablas_relacionadas: [`pedido`, `pago`]
+tablas_relacionadas: [\"pedido\", \"pago\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `pedido`, `pago` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (BI y Reportes)"]
+        CU12(["(CU-12: Generación de Reportes)"])
+        CU13(["(CU-13: Exportación y Descarga de Reportes)"])
+        CU13 -.->|&laquo;extend&raquo;| CU12
+    end
+    Admin --> CU13
+```
 
 ## 1. Precondiciones
 Debe haberse generado un reporte en pantalla previamente (CU-12).

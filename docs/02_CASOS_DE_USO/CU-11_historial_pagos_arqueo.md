@@ -4,7 +4,7 @@ titulo: "CU-11: Arqueo de Caja e Historial de Transacciones"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-011|RF-011]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-11|ACT-11]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-11|SEC-11]]"
-tablas_relacionadas: [`pago`, `empleado`]
+tablas_relacionadas: [\"pago\", \"empleado\"]
 actor_principal: "Cajero, Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,22 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `pago`, `empleado` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Cajero(["🧑‍💻 Cajero"])
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Caja)"]
+        CU11(["(CU-11: Arqueo de Caja e Historial de Transacciones)"])
+    end
+    Cajero --> CU11
+    Admin --> CU11
+```
 
 ## 1. Precondiciones
 Deben existir pagos registrados en el turno o período de consulta.

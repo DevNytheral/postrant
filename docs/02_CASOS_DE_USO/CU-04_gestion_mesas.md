@@ -4,7 +4,7 @@ titulo: "CU-04: Gestión de Mesas y Distribución de Salón"
 requisito_asociado: "[[RF_requerimientos_funcionales#RF-004|RF-004]]"
 diagrama_actividad: "[[diagramas_de_actividades#ACT-04|ACT-04]]"
 diagrama_secuencia: "[[diagramas_de_secuencia#SEC-04|SEC-04]]"
-tablas_relacionadas: [`mesa`]
+tablas_relacionadas: [\"mesa\"]
 actor_principal: "Administrador"
 version: 2.0.0
 fecha: 2026-11-02
@@ -23,6 +23,20 @@ tags: [caso-de-uso, uml, postrant]
 | **Tablas Afectadas** | `mesa` |
 
 ---
+
+
+---
+
+## Diagrama de Caso de Uso (UML)
+
+```mermaid
+flowchart LR
+    Admin(["🧑‍💼 Administrador"])
+    subgraph Sistema ["Límite del Sistema: PostRant (Salón)"]
+        CU04(["(CU-04: Gestión de Mesas y Distribución)"])
+    end
+    Admin --> CU04
+```
 
 ## 1. Precondiciones
 El Administrador debe estar autenticado en el sistema.
