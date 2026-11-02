@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"n_readme","type":"file","file":"00_INICIO_Y_ARQUITECTURA/README.md","x":-600,"y":0,"width":400,"height":500,"color":"1"},
+		{"id":"n_vision","type":"file","file":"00_INICIO_Y_ARQUITECTURA/vision_y_alcance.md","x":-100,"y":-350,"width":450,"height":300,"color":"2"},
+		{"id":"n_rf","type":"file","file":"01_REQUISITOS/RF_requerimientos_funcionales.md","x":450,"y":-350,"width":500,"height":450,"color":"3"},
+		{"id":"n_cu","type":"file","file":"02_CASOS_DE_USO/diagrama_general_casos_uso.md","x":1050,"y":-350,"width":550,"height":500,"color":"4"},
+		{"id":"n_der","type":"file","file":"03_BASE_DE_DATOS/modelo_conceptual_der.md","x":450,"y":200,"width":500,"height":500,"color":"5"},
+		{"id":"n_sec","type":"file","file":"04_DIAGRAMAS_DINAMICOS/diagramas_de_secuencia.md","x":1050,"y":250,"width":550,"height":500,"color":"6"},
+		{"id":"n_api","type":"file","file":"05_APIS_Y_ARQUITECTURA/contratos_api_rest.md","x":1700,"y":0,"width":500,"height":500,"color":"3"},
+		{"id":"n_traza","type":"file","file":"06_TRAZABILIDAD/matriz_trazabilidad_integral.md","x":1050,"y":850,"width":600,"height":450,"color":"1"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"n_readme","fromSide":"right","toNode":"n_vision","toSide":"left"},
+		{"id":"e2","fromNode":"n_vision","fromSide":"right","toNode":"n_rf","toSide":"left"},
+		{"id":"e3","fromNode":"n_rf","fromSide":"right","toNode":"n_cu","toSide":"left"},
+		{"id":"e4","fromNode":"n_cu","fromSide":"bottom","toNode":"n_sec","toSide":"top"},
+		{"id":"e5","fromNode":"n_cu","fromSide":"bottom","toNode":"n_der","toSide":"top"},
+		{"id":"e6","fromNode":"n_der","fromSide":"right","toNode":"n_api","toSide":"left"},
+		{"id":"e7","fromNode":"n_sec","fromSide":"right","toNode":"n_api","toSide":"left"},
+		{"id":"e8","fromNode":"n_sec","fromSide":"bottom","toNode":"n_traza","toSide":"top"},
+		{"id":"e9","fromNode":"n_der","fromSide":"bottom","toNode":"n_traza","toSide":"top"}
+	]
+}
