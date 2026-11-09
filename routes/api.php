@@ -1,50 +1,85 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\InsumoController;
 use App\Http\Controllers\ProductoController;
-use App\Http\Controllers\ProductoInsumosController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductoInsumoController;
 
 Route::prefix('v1')->group(function () {
 
-    // Categorías
-    Route::get('categorias/activas', [CategoriaController::class, 'activas']);
+    // RUTAS DE CATEGORÍAS
 
-    Route::apiResource('categorias', CategoriaController::class);
+    Route::apiResource('categorias', CategoriaController::class)
+        ->parameters(['categorias' => 'categoria']);
 
-    Route::patch('categorias/{categoria}/estado', [CategoriaController::class, 'cambiarEstado'])
-        ->whereNumber('categoria');
+    Route::get(
+        'categorias/nombre/{nombre_categoria}',
+        [CategoriaController::class, 'findByName']
+    );
 
-    // Productos
-    Route::get('productos/disponibles', [ProductoController::class, 'disponibles']);
+    Route::get(
+        'categorias/estado/{activa}',
+        [CategoriaController::class, 'findByState']
+    )->whereIn('activa', ['0', '1']);
 
-    Route::get('productos/categoria/{idCategoria}', [ProductoController::class, 'porCategoria'])
-        ->whereNumber('idCategoria');
+    // RUTAS DE INSUMOS
+    Route::apiResource('insumos', InsumoController::class)
+        ->parameters(['insumos' => 'insumo']);
 
-    Route::apiResource('productos', ProductoController::class);
+    Route::get(
+        'insumos/nombre/{nombre_insumo}',
+        [InsumoController::class, 'findByName']
+    );
 
-    Route::patch('productos/{producto}/disponibilidad', [ProductoController::class, 'cambiarDisponibilidad'])
-        ->whereNumber('producto');
+    Route::get(
+        'insumos/unidad/{unidad_medida}',
+        [InsumoController::class, 'findByUnit']
+    );
 
-    // Insumos
-    Route::get('insumos/stock-bajo', [InsumoController::class, 'stockBajo']);
+    Route::get(
+        'insumos/stock/{stock_actual}',
+        [InsumoController::class, 'findByStock']
+    )->whereNumber('stock_actual');
 
-    Route::apiResource('insumos', InsumoController::class);
+    // RUTAS DE PRODUCTOS
+    Route::apiResource('productos', ProductoController::class)
+        ->parameters(['productos' => 'producto']);
 
-    Route::patch('insumos/{insumo}/stock', [InsumoController::class, 'ajustarStock'])
-        ->whereNumber('insumo');
+    Route::get(
+        'productos/nombre/{nombre_producto}',
+        [ProductoController::class, 'findByName']
+    );
 
-    Route::post('insumos/{insumo}/compras', [InsumoController::class, 'registrarCompra'])
-        ->whereNumber('insumo');
+    Route::get(
+        'productos/categoria/{id_categoria}',
+        [ProductoController::class, 'findByCategory']
+    )->whereNumber('id_categoria');
 
-    // producto_insumo
-    Route::get('producto-insumos/producto/{idProducto}', [ProductoInsumosController::class, 'porProducto'])
-        ->whereNumber('idProducto');
+    Route::get(
+        'productos/disponibilidad/{disponible}',
+        [ProductoController::class, 'findByState']
+    )->whereIn('disponible', ['true', 'false', '1', '0']);
 
-    Route::get('producto-insumos/insumo/{idInsumo}', [ProductoInsumosController::class, 'porInsumo'])
-        ->whereNumber('idInsumo');
 
-    Route::apiResource('producto-insumos', ProductoInsumosController::class)
-        ->parameters(['producto-insumos' => 'productoInsumo']);
+    // RUTAS DE PRODUCTO - INSUMO (RECETAS)
+    Route::apiResource('productos-insumos', ProductoInsumoController::class)
+        ->parameters(['productos-insumos' => 'productoInsumo']);
+
+    Route::get(
+        'productos-insumos/producto/{id_producto}',
+        [ProductoInsumoController::class, 'findByProduct']
+    )->whereNumber('id_producto');
+
+    Route::get(
+        'productos-insumos/insumo/{id_insumo}',
+        [ProductoInsumoController::class, 'findBySupply']
+    )->whereNumber('id_insumo');
+
+    Route::get(
+        'productos-insumos/cantidad/{cantidad_requerida}',
+        [ProductoInsumoController::class, 'findByQuantity']
+    )->whereNumber('cantidad_requerida');
+
 });

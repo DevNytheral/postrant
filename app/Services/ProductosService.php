@@ -2,55 +2,62 @@
 
 namespace App\Services;
 
-use App\Models\Producto;
-use App\Repositories\ProductosRepository;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
+use App\Interfaces\ProductosInterface;
 
 class ProductosService
 {
-    public function __construct(
-        private readonly ProductosRepository $productos
-    ) {
+    protected ProductosInterface $productosRepository;
+
+    public function __construct(ProductosInterface $productosRepository)
+    {
+        $this->productosRepository = $productosRepository;
     }
 
-    public function listarPaginado(int $porPagina = 10): LengthAwarePaginator
+    // Traer todos los registros
+    public function getAll()
     {
-        return $this->productos->paginar($porPagina);
+        return $this->productosRepository->getAll();
     }
 
-    public function listarDisponibles(): Collection
+    // Buscar por ID
+    public function getById(int $id)
     {
-        return $this->productos->disponibles();
+        return $this->productosRepository->getById($id);
     }
 
-    public function listarPorCategoria(int $idCategoria): Collection
+    // Crear un registro
+    public function create(array $data)
     {
-        return $this->productos->porCategoria($idCategoria);
+        return $this->productosRepository->create($data);
     }
 
-    public function obtenerPorId(int $id): Producto
+    // Actualizar un registro
+    public function update(int $id, array $data)
     {
-        return $this->productos->encontrar($id);
+        return $this->productosRepository->update($id, $data);
     }
 
-    public function crear(array $data): Producto
+    // Eliminar un registro
+    public function delete(int $id)
     {
-        return $this->productos->crear($data);
+        return $this->productosRepository->delete($id);
     }
 
-    public function actualizar(Producto $producto, array $data): Producto
+    // Buscar por nombre
+    public function findByName(string $nombre_producto)
     {
-        return $this->productos->actualizar($producto, $data);
+        return $this->productosRepository->findByName($nombre_producto);
     }
 
-    public function eliminar(Producto $producto): bool
+    // Buscar por categoría
+    public function findByCategory(int $id_categoria)
     {
-        return $this->productos->eliminar($producto);
+        return $this->productosRepository->findByCategory($id_categoria);
     }
 
-    public function cambiarDisponibilidad(Producto $producto): Producto
+    // Buscar por disponibilidad
+    public function findByState(bool $disponible)
     {
-        return $this->productos->actualizar($producto, ['disponible' => ! $producto->disponible]);
+        return $this->productosRepository->findByState($disponible);
     }
 }

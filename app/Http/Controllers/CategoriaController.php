@@ -2,76 +2,113 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use App\Services\CategoriaService;
 use App\Http\Requests\StoreCategoriaRequest;
 use App\Http\Requests\UpdateCategoriaRequest;
-use App\Http\Resources\CategoriaResource;
-use App\Models\Categoria;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use App\Interfaces\CategoriaInterface;
+
 class CategoriaController
 {
-    public function __construct(
-        private readonly CategoriaInterface $categoriaService
-    ) {
+    public function __construct(private CategoriaService $categoriaService)
+    {
     }
 
-    /**
-     * GET /categorias
-     * Filtros opcionales: ?activa=1 | ?per_page=15
-     */
-    public function index(Request $request): AnonymousResourceCollection
+    // Traer todos los registros
+    public function index()
     {
-        if ($request->boolean('activa')) {
-            $categorias = $this->categoriaService->listarActivas();
-        } else {
-            $categorias = $this->categoriaService->listarPaginado(
-                $request->integer('per_page', 10)
-            );
-        }
-        return CategoriaResource::collection($categorias);
+        $registros = $this->categoriaService->getAll();
+
+        return response()->json([
+            'message' => 'Se listaron las categorías correctamente',
+            'data' => $registros
+        ], 200);
     }
 
-    /** GET /categorias/{categoria} */
-    public function show(Categoria $categoria): CategoriaResource
+    // Crear un registro
+    public function store(StoreCategoriaRequest $request)
     {
-        return new CategoriaResource(
-            $this->categoriaService->obtenerPorId($categoria->id_categoria)
+        $registroCategoria = $this->categoriaService->create(
+            $request->validated()
         );
+
+        return response()->json([
+            'message' => 'La categoría se creó correctamente',
+            'datosRegistrados' => $registroCategoria
+        ], 201);
     }
 
-    /** POST /categorias */
-    public function store(StoreCategoriaRequest $request): JsonResponse
+    // Traer un registro por ID
+    public function show(string $id)
     {
-        $categoria = $this->categoriaService->crear($request->validated());
+        $registro = $this->categoriaService->getById($id);
 
-        return (new CategoriaResource($categoria))
-            ->response()
-            ->setStatusCode(201);
+        if (!$registro) {
+            return response()->json([
+                'message' => 'No se encontró la categoría con ese ID'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Se encontró la categoría correctamente',
+            'data' => $registro
+        ], 200);
     }
 
-    /** PUT|PATCH /categorias/{categoria} */
-    public function update(UpdateCategoriaRequest $request, Categoria $categoria): CategoriaResource
+    // Actualizar un registro
+    public function update(UpdateCategoriaRequest $request, string $id)
     {
-        $categoria = $this->categoriaService->actualizar($categoria, $request->validated());
+        $registroActualizado = $this->categoriaService->update(
+            $id,
+            $request->validated()
+        );
 
-        return new CategoriaResource($categoria);
+        if (!$registroActualizado) {
+            return response()->json([
+                'message' => 'No se encontró la categoría con ese ID'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'La categoría se actualizó correctamente',
+            'data' => $registroActualizado
+        ], 200);
     }
 
-    /** DELETE /categorias/{categoria} */
-    public function destroy(Categoria $categoria): JsonResponse
+    // Eliminar un registro
+    public function destroy(string $id)
     {
-        $this->categoriaService->eliminar($categoria);
+        $validar = $this->categoriaService->delete($id);
 
-        return response()->json(null, 204);
+        if (!$validar) {
+            return response()->json([
+                'message' => 'No se encontró la categoría con ese ID'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'La categoría se eliminó correctamente'
+        ], 200);
     }
 
-    /** PATCH /categorias/{categoria}/estado */
-    public function cambiarEstado(Categoria $categoria): CategoriaResource
+    // Buscar categoría por nombre
+    public function findByName(string $nombre_categoria)
     {
-        $categoria = $this->categoriaService->cambiarEstado($categoria);
+        $registros = $this->categoriaService->findByName($nombre_categoria);
 
-        return new CategoriaResource($categoria);
+        return response()->json([
+            'message' => 'Se buscaron las categorías por nombre correctamente',
+            'data' => $registros
+        ], 200);
+    }
+
+    // Buscar categorías por estado
+    public function findByState(bool $activa)
+    {
+        $registros = $this->categoriaService->findByState($activa);
+
+        return response()->json([
+            'message' => 'Se buscaron las categorías por estado correctamente',
+            'data' => $registros
+        ], 200);
     }
 }

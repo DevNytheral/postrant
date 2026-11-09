@@ -2,104 +2,123 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\AjustarStockInsumosRequest;
-use App\Http\Requests\RegistrarCompraInsumoRequest;
+use App\Services\InsumoService;
 use App\Http\Requests\StoreInsumoRequest;
 use App\Http\Requests\UpdateInsumoRequest;
-use App\Http\Resources\InsumoResource;
-use App\Interfaces\InsumosInterface;
-use App\Models\Insumo;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use InvalidArgumentException;
 
 class InsumoController
 {
-    public function __construct(
-        private readonly InsumosInterface $insumoService
-    ) {
+    public function __construct(private InsumoService $insumoService)
+    {
     }
 
-    /**
-     * GET /insumos
-     * Filtros opcionales: ?stock_bajo=1 | ?per_page=15
-     */
-    public function index(Request $request): AnonymousResourceCollection
+    // Traer todos los registros
+    public function index()
     {
-        if ($request->boolean('stock_bajo')) {
-            $insumos = $this->insumoService->listarConStockBajo();
-        } else {
-            $insumos = $this->insumoService->listarPaginado(
-                $request->integer('per_page', 10)
-            );
-        }
+        $registros = $this->insumoService->getAll();
 
-        return InsumoResource::collection($insumos);
+        return response()->json([
+            'message' => 'Se listaron los insumos correctamente',
+            'data' => $registros
+        ], 200);
     }
 
-    /** GET /insumos/{insumo} */
-    public function show(Insumo $insumo): InsumoResource
+    // Crear un registro
+    public function store(StoreInsumoRequest $request)
     {
-        return new InsumoResource(
-            $this->insumoService->obtenerPorId($insumo->id_insumo)
+        $registroInsumo = $this->insumoService->create(
+            $request->validated()
         );
+
+        return response()->json([
+            'message' => 'El insumo se creó correctamente',
+            'datosRegistrados' => $registroInsumo
+        ], 201);
     }
 
-    /** POST /insumos */
-    public function store(StoreInsumoRequest $request): JsonResponse
+    // Traer un registro por ID
+    public function show(string $id)
     {
-        $insumo = $this->insumoService->crear($request->validated());
+        $registro = $this->insumoService->getById((int) $id);
 
-        return (new InsumoResource($insumo))
-            ->response()
-            ->setStatusCode(201);
-    }
-
-    /** PUT|PATCH /insumos/{insumo} */
-    public function update(UpdateInsumoRequest $request, Insumo $insumo): InsumoResource
-    {
-        $insumo = $this->insumoService->actualizar($insumo, $request->validated());
-
-        return new InsumoResource($insumo);
-    }
-
-    /** DELETE /insumos/{insumo} */
-    public function destroy(Insumo $insumo): JsonResponse
-    {
-        $this->insumoService->eliminar($insumo);
-
-        return response()->json(null, 204);
-    }
-
-    /** PATCH /insumos/{insumo}/stock */
-    public function ajustarStock(AjustarStockInsumosRequest $request, Insumo $insumo): InsumoResource|JsonResponse
-    {
-        try {
-            $insumo = $this->insumoService->ajustarStock(
-                $insumo,
-                (float) $request->validated('cantidad')
-            );
-        } catch (InvalidArgumentException $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+        if (!$registro) {
+            return response()->json([
+                'message' => 'No se encontró el insumo con ese ID'
+            ], 404);
         }
 
-        return new InsumoResource($insumo);
+        return response()->json([
+            'message' => 'Se encontró el insumo correctamente',
+            'data' => $registro
+        ], 200);
     }
 
-    /** POST /insumos/{insumo}/compras */
-    public function registrarCompra(RegistrarCompraInsumoRequest $request, Insumo $insumo): InsumoResource|JsonResponse
+    // Actualizar un registro
+    public function update(UpdateInsumoRequest $request, string $id)
     {
-        try {
-            $insumo = $this->insumoService->actualizarCostoPromedio(
-                $insumo,
-                (float) $request->validated('cantidad_comprada'),
-                (float) $request->validated('costo_unitario_compra')
-            );
-        } catch (InvalidArgumentException $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+        $registroActualizado = $this->insumoService->update(
+            (int) $id,
+            $request->validated()
+        );
+
+        if (!$registroActualizado) {
+            return response()->json([
+                'message' => 'No se encontró el insumo con ese ID'
+            ], 404);
         }
 
-        return new InsumoResource($insumo);
+        return response()->json([
+            'message' => 'El insumo se actualizó correctamente',
+            'data' => $registroActualizado
+        ], 200);
+    }
+
+    // Eliminar un registro
+    public function destroy(string $id)
+    {
+        $validar = $this->insumoService->delete((int) $id);
+
+        if (!$validar) {
+            return response()->json([
+                'message' => 'No se encontró el insumo con ese ID'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'El insumo se eliminó correctamente'
+        ], 200);
+    }
+
+    // Buscar por nombre
+    public function findByName(string $nombre_insumo)
+    {
+        $registros = $this->insumoService->findByName($nombre_insumo);
+
+        return response()->json([
+            'message' => 'Se buscaron los insumos por nombre correctamente',
+            'data' => $registros
+        ], 200);
+    }
+
+    // Buscar por unidad de medida
+    public function findByUnit(string $unidad_medida)
+    {
+        $registros = $this->insumoService->findByUnit($unidad_medida);
+
+        return response()->json([
+            'message' => 'Se buscaron los insumos por unidad de medida correctamente',
+            'data' => $registros
+        ], 200);
+    }
+
+    // Buscar por stock actual
+    public function findByStock(float $stock_actual)
+    {
+        $registros = $this->insumoService->findByStock($stock_actual);
+
+        return response()->json([
+            'message' => 'Se buscaron los insumos por stock correctamente',
+            'data' => $registros
+        ], 200);
     }
 }

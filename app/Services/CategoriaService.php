@@ -3,50 +3,48 @@
 namespace App\Services;
 
 use App\Interfaces\CategoriaInterface;
-use App\Models\Categoria;
-use App\Repositories\Contracts\CategoriasRepositoryInterface;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 
-class CategoriaService implements CategoriaInterface
+class CategoriaService
 {
-    public function __construct(
-        private readonly CategoriasRepositoryInterface $categorias
-    ) {
+    protected CategoriaInterface $categoriaRepository;
+
+    public function __construct(CategoriaInterface $categoriaRepository)
+    {
+        $this->categoriaRepository = $categoriaRepository;
     }
 
-    public function listarPaginado(int $porPagina = 10): LengthAwarePaginator
+    public function getAll()
     {
-        return $this->categorias->paginar($porPagina);
+        return $this->categoriaRepository->getAll();
     }
 
-    public function listarActivas(): Collection
+    public function getById(int $id)
     {
-        return $this->categorias->activas();
+        return $this->categoriaRepository->getById($id);
     }
 
-    public function obtenerPorId(int $id): Categoria
+    public function create(array $data)
     {
-        return $this->categorias->encontrar($id);
+        return $this->categoriaRepository->create($data);
     }
 
-    public function crear(array $data): Categoria
+    public function update(int $id, array $data)
     {
-        return $this->categorias->crear($data);
+        return $this->categoriaRepository->update($id, $data);
     }
 
-    public function actualizar(Categoria $categoria, array $data): Categoria
+    public function delete(int $id)
     {
-        return $this->categorias->actualizar($categoria, $data);
+        return $this->categoriaRepository->delete($id);
     }
 
-    public function eliminar(Categoria $categoria): bool
+    public function findByName(string $nombre_categoria)
     {
-        return $this->categorias->eliminar($categoria);
+        return $this->categoriaRepository->findByName($nombre_categoria);
     }
 
-    public function cambiarEstado(Categoria $categoria): Categoria
+    public function findByState(bool $activa)
     {
-        return $this->categorias->actualizar($categoria, ['activa' => ! $categoria->activa]);
+        return $this->categoriaRepository->findByState($activa);
     }
 }
