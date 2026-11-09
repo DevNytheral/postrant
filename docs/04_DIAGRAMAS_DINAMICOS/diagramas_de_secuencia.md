@@ -348,7 +348,7 @@ actor Cajero as Cajero
     Svc->>DB: UPDATE pedido SET estado = 'pagado', fecha_hora_cierre = NOW() WHERE id_pedido = ?
     Svc->>DB: UPDATE mesa SET estado = 'disponible' WHERE id_mesa = (SELECT id_mesa FROM pedido WHERE id_pedido = ?)
     Svc->>DB: COMMIT TRANSACTION
-    API-->>UI: 201 Created + FacturaDTO
+    API-->>UI: 201 Created + ComprobanteDTO
     UI-->>Cajero: Comprobante generado y mesa liberada
 ```
 

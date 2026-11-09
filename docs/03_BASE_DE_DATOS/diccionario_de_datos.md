@@ -190,8 +190,8 @@ Almacena la liquidación financiera y fiscal que cancela una comanda.
 | Columna | Tipo de Dato | Nulo | Clave | Valor por Defecto | Descripción |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | `id_pago` | INT UNSIGNED AUTO_INCREMENT | NO | PK | - | Identificador único de la transacción de pago. |
-| `numero_comprobante` | VARCHAR(50) | NO | UK | - | Consecutivo fiscal de factura o recibo POS. |
-| `tipo_comprobante` | ENUM('ticket_pos', 'factura_electronica') | NO | - | 'ticket_pos' | Tipo de documento emitido. |
+| `numero_comprobante` | VARCHAR(50) | NO | UK | - | Consecutivo de recibo o comprobante POS. |
+| `tipo_comprobante` | VARCHAR(20) | NO | - | 'ticket_pos' | Tipo de documento emitido ('ticket_pos'). |
 | `metodo_pago` | ENUM('efectivo', 'tarjeta_debito', 'tarjeta_credito', 'transferencia_qr', 'mixto') | NO | - | 'efectivo' | Medio de cancelación del valor. |
 | `subtotal` | DECIMAL(12, 2) | NO | - | - | Base imponible sin impuestos. |
 | `impoconsumo` | DECIMAL(12, 2) | NO | - | 0.00 | Impuesto al consumo del 8% liquidado. |
@@ -202,8 +202,8 @@ Almacena la liquidación financiera y fiscal que cancela una comanda.
 | `fecha_pago` | DATETIME | NO | - | CURRENT_TIMESTAMP | Fecha y hora exacta de la transacción. |
 | `id_pedido` | INT UNSIGNED | NO | FK, UK | - | Referencia al pedido saldado (relación 1:1). |
 | `id_cajero` | INT UNSIGNED | NO | FK | - | Empleado responsable del cobro en caja. |
-| `cliente_documento` | VARCHAR(30) | SÍ | - | NULL | Documento fiscal del cliente (NIT/Cédula) para factura. |
-| `cliente_nombre` | VARCHAR(150) | SÍ | - | NULL | Razón social o nombre del comensal facturado. |
+| `cliente_documento` | VARCHAR(30) | SÍ | - | NULL | Documento del cliente (NIT/Cédula) para el comprobante. |
+| `cliente_nombre` | VARCHAR(150) | SÍ | - | NULL | Razón social o nombre del comensal. |
 
 ---
 
