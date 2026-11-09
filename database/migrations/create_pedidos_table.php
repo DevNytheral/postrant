@@ -22,9 +22,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            // FK comentadas temporalmente hasta que se creen las tablas 'mesas' y 'empleados':
-            // $table->foreign('mesa_id')->references('id')->on('mesas')->onDelete('cascade');
-            // $table->foreign('mesero_id')->references('id')->on('empleados')->onDelete('cascade');
+            $table->foreign('mesa_id')->references('id')->on('mesas')->onDelete('cascade');
+            $table->foreign('mesero_id')->references('id')->on('empleados')->onDelete('cascade');
         });
     }
 
