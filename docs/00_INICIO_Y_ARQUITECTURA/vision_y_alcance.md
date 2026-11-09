@@ -51,4 +51,5 @@ Desarrollar e implementar un sistema web y cliente ligero para la gestión integ
 ### 1.4.2 Límites del Sistema (Out-of-Scope)
 - No incluye procesamiento directo de pasarela de pagos con datáfono físico integrado (el cajero digita la confirmación de la transacción bancaria).
 - No incluye módulo de pedidos a domicilio externos (Delivery apps como Rappi o UberEats).
+- No incluye facturación electrónica ante la DIAN ni integración con proveedores tecnológicos de facturación electrónica (el sistema emite exclusivamente comprobantes/tickets POS de venta interna).
 - No incluye nómina prestacional ni liquidación contable tributaria avanzada (se enfoca en la operación POS e inventario).

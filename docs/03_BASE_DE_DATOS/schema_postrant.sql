@@ -199,7 +199,7 @@ CREATE TABLE detalle_pedido (
 CREATE TABLE pago (
     id_pago INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     numero_comprobante VARCHAR(50) NOT NULL UNIQUE,
-    tipo_comprobante ENUM('ticket_pos', 'factura_electronica') NOT NULL DEFAULT 'ticket_pos',
+    tipo_comprobante VARCHAR(20) NOT NULL DEFAULT 'ticket_pos',
     metodo_pago ENUM('efectivo', 'tarjeta_debito', 'tarjeta_credito', 'transferencia_qr', 'mixto') NOT NULL DEFAULT 'efectivo',
     subtotal DECIMAL(12, 2) NOT NULL,
     impoconsumo DECIMAL(12, 2) NOT NULL DEFAULT 0.00,

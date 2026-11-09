@@ -232,7 +232,7 @@ flowchart TD
     SugerirPropina --> PreguntarPropina{¿Cliente autoriza propina voluntaria?}
     PreguntarPropina -- Sí --> TotalConPropina[Total = Subtotal + Impoconsumo + Propina]
     PreguntarPropina -- No --> TotalSinPropina[Total = Subtotal + Impoconsumo]
-    TotalConPropina --> DatosCliente{¿Cliente solicita factura con NIT/Cédula?}
+    TotalConPropina --> DatosCliente{¿Cliente solicita comprobante con NIT/Cédula?}
     TotalSinPropina --> DatosCliente
     DatosCliente -- Sí --> IngresarDatosFiscales[Digitar NIT/Cédula y Nombre comercial]
     DatosCliente -- No --> ConsumidorFinal[Asignar Consumidor Final]
