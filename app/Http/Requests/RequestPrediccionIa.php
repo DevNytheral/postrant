@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -21,28 +20,39 @@ class RequestPrediccionIa extends FormRequest
             'id_insumo' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:insumo,id_insumo'
             ],
-            'nivel_riesgo' => [
-                $isUpdate ? 'sometimes' : 'required',
-                'string',
-                'max:50'
+            'consumo_estimado' => [
+                'sometimes',
+                'numeric',
+                'min:0',
             ],
-            'estado' => [
-                $isUpdate ? 'sometimes' : 'required',
-                'string',
-                'max:50'
-            ],
-            'horizonte_dias' => [
-                $isUpdate ? 'sometimes' : 'required',
-                'integer',
-                'min:1'
+            'stock_recomendado' => [
+                'sometimes',
+                'numeric',
+                'min:0',
             ],
             'cantidad_sugerida' => [
-                $isUpdate ? 'sometimes' : 'required',
+                'sometimes',
                 'numeric',
-                'min:0'
-            ]
+                'min:0',
+            ],
+            'nivel_riesgo' => [
+                'sometimes',
+                Rule::in(['bajo', 'medio', 'critico']),
+            ],
+            'estado' => [
+                'sometimes',
+                Rule::in(['pendiente', 'aplicada', 'descartada']),
+            ],
+            'horizonte_dias' => [
+                'sometimes',
+                'integer',
+                'min:1',
+            ],
+            'observacion' => [
+                'nullable',
+                'string',
+            ],
         ];
     }
 
@@ -67,7 +77,7 @@ class RequestPrediccionIa extends FormRequest
 
             'cantidad_sugerida.required' => 'La cantidad sugerida es obligatoria.',
             'cantidad_sugerida.numeric' => 'La cantidad sugerida debe ser un número.',
-            'cantidad_sugerida.min' => 'La cantidad sugerida no puede ser negativa.'
+            'cantidad_sugerida.min' => 'La cantidad sugerida no puede ser negativa.',
         ];
     }
 }

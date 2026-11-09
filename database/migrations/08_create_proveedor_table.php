@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('proveedor', function (Blueprint $table) {
+        Schema::create('proveedor', function (Blueprint $table) {
             $table->id(); // Llave primaria
-            $table->string("nit", 30);
-            $table->string("razon_social", 150);
-            $table->string("contacto", 100)->nullable();
-            $table->string("telefono", 30);
-            $table->string("correo", 150)->nullable();
-            $table->string("direccion", 200)->nullable();
-            $table->enum("estado", ["activo", "inactivo"])->default("activo");
+            $table->string('nit', 30);
+            $table->string('razon_social', 150);
+            $table->string('contacto', 100)->nullable();
+            $table->string('telefono', 30);
+            $table->string('correo', 150)->nullable();
+            $table->string('direccion', 200)->nullable();
+            $table->enum('estado', ['activo', 'inactivo'])->default('activo');
 
             $table->timestamps();
             $table->softDeletes();
@@ -31,7 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("proveedor");
+        Schema::dropIfExists('proveedor');
     }
-
 };

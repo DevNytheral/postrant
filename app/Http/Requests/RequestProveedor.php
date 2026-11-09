@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,36 +15,46 @@ class RequestProveedor extends FormRequest
     public function rules(): array
     {
         $isUpdate = $this->isMethod('PUT') || $this->isMethod('PATCH');
-        $proveedorId = $this->route('proveedor') ?? $this->route('id'); 
+        $proveedorId = $this->route('proveedor') ?? $this->route('id');
 
         return [
             'nit' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
                 'max:30',
-                Rule::unique('proveedor', 'nit')->ignore($proveedorId, 'id_proveedor')
+                Rule::unique('proveedor', 'nit')->ignore($proveedorId),
             ],
             'razon_social' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
-                'max:150'
+                'max:150',
             ],
             'contacto' => [
                 'nullable',
                 'string',
-                'max:100'
+                'max:100',
+            ],
+            'telefono' => [
+                $isUpdate ? 'sometimes' : 'required',
+                'string',
+                'max:30',
             ],
             'correo' => [
-                $isUpdate ? 'sometimes' : 'required',
+                'nullable',
                 'email',
                 'max:150',
-                Rule::unique('proveedor', 'correo')->ignore($proveedorId, 'id_proveedor')
+                Rule::unique('proveedor', 'correo')->ignore($proveedorId),
+            ],
+            'direccion' => [
+                'nullable',
+                'string',
+                'max:200',
             ],
             'estado' => [
                 'nullable',
                 'string',
-                Rule::in(['activo', 'inactivo'])
-            ]
+                Rule::in(['activo', 'inactivo']),
+            ],
         ];
     }
 
@@ -69,7 +78,7 @@ class RequestProveedor extends FormRequest
             'correo.max' => 'El correo no puede exceder los 150 caracteres.',
             'correo.unique' => 'Este correo ya está registrado.',
 
-            'estado.in' => 'El estado solo puede ser activo o inactivo.'
+            'estado.in' => 'El estado solo puede ser activo o inactivo.',
         ];
     }
 }

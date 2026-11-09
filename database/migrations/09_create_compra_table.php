@@ -11,22 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create("compra", function (Blueprint $table) {
+        Schema::create('compra', function (Blueprint $table) {
             $table->id();
-            $table->string("numero_factura_proveedor", 50);
-            $table->dateTime("fecha_compra")->useCurrent();
-            $table->decimal("total_compra", 12, 2)->default(0.00);
-            
+            $table->string('numero_factura_proveedor', 50);
+            $table->dateTime('fecha_compra')->useCurrent();
+            $table->decimal('total_compra', 12, 2)->default(0.00);
 
-            $table->unsignedBigInteger("id_proveedor");
-            $table->unsignedBigInteger("id_empleado");
+            $table->unsignedBigInteger('id_proveedor');
+            $table->unsignedBigInteger('id_empleado');
 
             $table->timestamps();
             $table->softDeletes();
 
-        
-            $table->foreign("id_proveedor")->references("id")->on("proveedor")->onDelete("cascade");
-            //$table->foreign("id_empleado")->references("id")->on("empleado")->onDelete("cascade");
+            // FK comentadas temporalmente para pruebas libres:
+            // $table->foreign('id_proveedor')->references('id')->on('proveedor')->onDelete('cascade');
+            // $table->foreign("id_empleado")->references("id")->on("empleado")->onDelete("cascade");
         });
     }
 
@@ -35,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("compra");
+        Schema::dropIfExists('compra');
     }
 };

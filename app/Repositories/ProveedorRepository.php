@@ -25,7 +25,7 @@ class ProveedorRepository extends BaseRepository implements ProveedorInterface
     public function findByRazonSocial(string $razon_social)
     {
         // Usamos LIKE para búsquedas parciales (ej. buscar "Lacteos" y que traiga "Lacteos del Valle")
-        return $this->model->where('razon_social', 'LIKE', '%' . $razon_social . '%')->get();
+        return $this->model->where('razon_social', 'LIKE', '%'.$razon_social.'%')->get();
     }
 
     public function findByCorreo(string $correo)

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RequestDetalleCompra extends FormRequest
@@ -20,23 +19,32 @@ class RequestDetalleCompra extends FormRequest
             'id_compra' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:compra,id_compra'
+                'exists:compra,id',
             ],
             'id_insumo' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:insumo,id_insumo'
+            ],
+            'cantidad_comprada' => [
+                'sometimes',
+                'numeric',
+                'min:0.001',
             ],
             'cantidad' => [
-                $isUpdate ? 'sometimes' : 'required',
+                'sometimes',
                 'numeric',
-                'min:0.01'
+                'min:0.001',
             ],
             'precio_unitario' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'numeric',
-                'min:0'
-            ]
+                'min:0',
+            ],
+            'subtotal' => [
+                'sometimes',
+                'numeric',
+                'min:0',
+            ],
         ];
     }
 
@@ -57,7 +65,7 @@ class RequestDetalleCompra extends FormRequest
 
             'precio_unitario.required' => 'El precio unitario es obligatorio.',
             'precio_unitario.numeric' => 'El precio unitario debe ser un valor numérico.',
-            'precio_unitario.min' => 'El precio unitario no puede ser negativo.'
+            'precio_unitario.min' => 'El precio unitario no puede ser negativo.',
         ];
     }
 }

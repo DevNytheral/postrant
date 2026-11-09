@@ -2,36 +2,37 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-//borrador logico
+use Illuminate\Database\Eloquent\Model;
+// borrador logico
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Compra extends Model
 {
-    protected $table = "compra";
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'compra';
 
     protected $fillable = [
-        "numero_factura_proveedor",
-        "fecha_compra",
-        "total_compra",
-        "id_proveedor",
-        "id_empleado"
+        'numero_factura_proveedor',
+        'fecha_compra',
+        'total_compra',
+        'id_proveedor',
+        'id_empleado',
     ];
 
     public function proveedor()
     {
-        return $this->belongsTo(Proveedor::class);
+        return $this->belongsTo(Proveedor::class, 'id_proveedor');
     }
 
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class);
+        return $this->belongsTo(Empleado::class, 'id_empleado');
     }
 
     public function detalles()
     {
-        return $this->hasMany(DetalleCompra::class);
+        return $this->hasMany(DetalleCompra::class, 'id_compra');
     }
 }

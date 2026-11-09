@@ -1,58 +1,70 @@
 <?php
 
 namespace App\Services;
+
 use App\Interfaces\CompraInterface;
 
 class CompraService
 {
-    protected CompraInterface $CompraRepository;
+    protected CompraInterface $compraRepository;
 
-    public function __construct(CompraInterface $CompraRepository)
+    public function __construct(CompraInterface $compraRepository)
     {
-        $this->CompraRepository = $CompraRepository;
+        $this->compraRepository = $compraRepository;
     }
 
-    public function getAll(){
-        return $this->CompraRepository->getAll();
+    public function getAll()
+    {
+        return $this->compraRepository->getAll();
     }
 
-    public function getById(int $id){
-        return $this->CompraRepository->getById($id);
+    public function getById(int $id)
+    {
+        return $this->compraRepository->getById($id);
     }
 
     public function create(array $data)
     {
-        return $this->CompraRepository->create($data);
+        if (isset($data['total']) && ! isset($data['total_compra'])) {
+            $data['total_compra'] = $data['total'];
+        }
+        $data['total_compra'] = $data['total_compra'] ?? 0.00;
+        $data['fecha_compra'] = $data['fecha_compra'] ?? now();
+
+        return $this->compraRepository->create($data);
     }
 
     public function update(int $id, array $data)
-     {
-        return $this->CompraRepository->update($id, $data);
-     }
+    {
+        if (isset($data['total']) && ! isset($data['total_compra'])) {
+            $data['total_compra'] = $data['total'];
+        }
+
+        return $this->compraRepository->update($id, $data);
+    }
 
     public function delete(int $id)
     {
-        return $this->CompraRepository->delete($id);
+        return $this->compraRepository->delete($id);
     }
 
-    // Los servicios compra
     public function getByProveedor(int $id_proveedor)
     {
-        return $this->CompraRepository->getByProveedor($id_proveedor);
+        return $this->compraRepository->getByProveedor($id_proveedor);
     }
 
     public function getByEmpleado(int $id_empleado)
     {
-        return $this->CompraRepository->getByEmpleado($id_empleado);
+        return $this->compraRepository->getByEmpleado($id_empleado);
     }
 
     public function getByFecha(string $fecha_compra)
     {
-        return $this->CompraRepository->getByFecha($fecha_compra);
+        return $this->compraRepository->getByFecha($fecha_compra);
     }
 
     public function findByNumeroFactura(string $numero_factura_proveedor)
     {
-        return $this->CompraRepository->findByNumeroFactura($numero_factura_proveedor);
+        return $this->compraRepository->findByNumeroFactura($numero_factura_proveedor);
     }
 }

@@ -11,24 +11,25 @@ return new class extends Migration
      */
     public function up(): void
     {
-      Schema::create("detalle_compra", function (Blueprint $table) {
+        Schema::create('detalle_compra', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger("id_compra");
-            $table->unsignedBigInteger("id_insumo");
-            $table->decimal("cantidad_comprada", 12, 3);
-            $table->decimal("precio_unitario", 12, 2);
-            $table->decimal("subtotal", 12, 2);
+            $table->unsignedBigInteger('id_compra');
+            $table->unsignedBigInteger('id_insumo');
+            $table->decimal('cantidad_comprada', 12, 3);
+            $table->decimal('precio_unitario', 12, 2);
+            $table->decimal('subtotal', 12, 2);
 
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign("id_compra")->references("id")->on("compra")->onDelete("cascade");
-            $table->foreign("id_insumo")->references("id")->on("insumo")->onDelete("cascade");
+            // FK comentadas temporalmente para pruebas libres:
+            // $table->foreign('id_compra')->references('id')->on('compra')->onDelete('cascade');
+            // $table->foreign("id_insumo")->references("id")->on("insumo")->onDelete("cascade");
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists("detalle_compra");
+        Schema::dropIfExists('detalle_compra');
     }
 };

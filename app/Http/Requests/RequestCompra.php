@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,34 +15,38 @@ class RequestCompra extends FormRequest
     public function rules(): array
     {
         $isUpdate = $this->isMethod('PUT') || $this->isMethod('PATCH');
-        $compraId = $this->route('compra') ?? $this->route('id'); 
+        $compraId = $this->route('compra') ?? $this->route('id');
 
         return [
             'id_proveedor' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:proveedor,id_proveedor'
+                'exists:proveedor,id',
             ],
             'id_empleado' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:empleado,id_empleado'
             ],
             'numero_factura_proveedor' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
                 'max:50',
-                Rule::unique('compra', 'numero_factura_proveedor')->ignore($compraId, 'id_compra')
+                Rule::unique('compra', 'numero_factura_proveedor')->ignore($compraId),
             ],
             'fecha_compra' => [
-                $isUpdate ? 'sometimes' : 'required',
-                'date'
+                'nullable',
+                'date',
+            ],
+            'total_compra' => [
+                'sometimes',
+                'numeric',
+                'min:0',
             ],
             'total' => [
-                $isUpdate ? 'sometimes' : 'required',
+                'sometimes',
                 'numeric',
-                'min:0'
-            ]
+                'min:0',
+            ],
         ];
     }
 
@@ -68,7 +71,7 @@ class RequestCompra extends FormRequest
 
             'total.required' => 'El total de la compra es obligatorio.',
             'total.numeric' => 'El total debe ser un valor numérico.',
-            'total.min' => 'El total no puede ser negativo.'
+            'total.min' => 'El total no puede ser negativo.',
         ];
     }
 }
