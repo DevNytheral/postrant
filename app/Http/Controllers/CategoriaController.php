@@ -7,6 +7,8 @@ use App\Services\CategoriaService;
 use App\Http\Requests\StoreCategoriaRequest;
 use App\Http\Requests\UpdateCategoriaRequest;
 
+//actualizar/
+
 class CategoriaController
 {
     public function __construct(private CategoriaService $categoriaService)
