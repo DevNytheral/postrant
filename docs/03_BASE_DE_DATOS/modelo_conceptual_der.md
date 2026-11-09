@@ -12,10 +12,10 @@ A continuación se presenta el Diagrama Entidad-Relación de **PostRant**, norma
 
 ```mermaid
 erDiagram
-    ROL ||--o{ EMPLEADO : "clasifica (1:N)"
-    EMPLEADO ||--o{ PEDIDO : "atiende como mesero (1:N)"
-    EMPLEADO ||--o{ PAGO : "liquida como cajero (1:N)"
-    EMPLEADO ||--o{ COMPRA : "recibe compra (1:N)"
+    ROL ||--o{ USUARIO : "clasifica (1:N)"
+    USUARIO ||--o{ PEDIDO : "atiende como mesero (1:N)"
+    USUARIO ||--o{ PAGO : "liquida como cajero (1:N)"
+    USUARIO ||--o{ COMPRA : "recibe compra (1:N)"
 
     MESA ||--o{ PEDIDO : "aloja a lo largo del tiempo (1:N)"
 
@@ -40,8 +40,8 @@ erDiagram
         string descripcion
     }
 
-    EMPLEADO {
-        int id_empleado PK
+    USUARIO {
+        int id_usuario PK
         string nombres
         string apellidos
         string num_identificacion UK
@@ -111,7 +111,7 @@ erDiagram
         datetime fecha_compra
         decimal total_compra
         int id_proveedor FK
-        int id_empleado FK
+        int id_usuario FK
     }
 
     DETALLE_COMPRA {
@@ -132,7 +132,7 @@ erDiagram
         decimal subtotal
         decimal total
         int id_mesa FK
-        int id_mesero FK
+        int id_USUARIO FK
     }
 
     DETALLE_PEDIDO {
@@ -159,7 +159,7 @@ erDiagram
         decimal monto_electronico
         datetime fecha_pago
         int id_pedido FK
-        int id_cajero FK
+        int id_usuario FK
         string cliente_documento
         string cliente_nombre
     }
