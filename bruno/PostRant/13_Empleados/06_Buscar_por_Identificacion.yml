@@ -1,0 +1,12 @@
+info:
+  name: Buscar por Identificación
+  type: http
+  seq: 6
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/empleados/identificacion/1020304050'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

@@ -1,0 +1,16 @@
+info:
+  name: Crear Insumo
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/insumos'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"nombre_insumo": "Carne Molida Angus", "unidad_medida": "kg", "stock_actual":
+      45.500, "stock_minimo": 10.000, "costo_unitario_promedio": 26000.00}'

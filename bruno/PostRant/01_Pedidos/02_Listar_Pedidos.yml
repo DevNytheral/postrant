@@ -1,0 +1,10 @@
+info:
+  name: Listar Pedidos
+  type: http
+  seq: 2
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/pedidos'
+  headers:
+  - name: Accept
+    value: application/json

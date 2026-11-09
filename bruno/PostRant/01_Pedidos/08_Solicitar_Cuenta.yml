@@ -1,0 +1,10 @@
+info:
+  name: Solicitar Cuenta
+  type: http
+  seq: 8
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/pedidos/1/solicitar-cuenta'
+  headers:
+  - name: Accept
+    value: application/json

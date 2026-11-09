@@ -1,0 +1,15 @@
+info:
+  name: Actualizar Pago
+  type: http
+  seq: 6
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/pagos/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"cliente_nombre": "Carlos Alberto Perez"}'

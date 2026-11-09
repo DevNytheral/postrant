@@ -1,0 +1,10 @@
+info:
+  name: Buscar Pedidos por Estado
+  type: http
+  seq: 6
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/pedidos/estado/abierto'
+  headers:
+  - name: Accept
+    value: application/json

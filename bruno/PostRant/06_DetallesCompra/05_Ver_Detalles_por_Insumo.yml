@@ -1,0 +1,10 @@
+info:
+  name: Ver Detalles por Insumo
+  type: http
+  seq: 5
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/detalles-compra/insumo/1'
+  headers:
+  - name: Accept
+    value: application/json

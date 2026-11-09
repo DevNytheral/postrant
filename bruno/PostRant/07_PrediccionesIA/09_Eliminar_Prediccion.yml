@@ -1,0 +1,10 @@
+info:
+  name: Eliminar Predicción
+  type: http
+  seq: 9
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/predicciones-ia/1'
+  headers:
+  - name: Accept
+    value: application/json

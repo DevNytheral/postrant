@@ -1,0 +1,10 @@
+info:
+  name: Eliminar Pago
+  type: http
+  seq: 7
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/pagos/1'
+  headers:
+  - name: Accept
+    value: application/json

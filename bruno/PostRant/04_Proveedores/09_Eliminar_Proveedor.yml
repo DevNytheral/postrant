@@ -1,0 +1,10 @@
+info:
+  name: Eliminar Proveedor
+  type: http
+  seq: 9
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/proveedores/1'
+  headers:
+  - name: Accept
+    value: application/json

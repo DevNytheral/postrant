@@ -1,0 +1,12 @@
+info:
+  name: Ver Empleado por ID
+  type: http
+  seq: 3
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/empleados/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

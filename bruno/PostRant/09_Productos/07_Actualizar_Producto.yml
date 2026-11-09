@@ -1,0 +1,16 @@
+info:
+  name: Actualizar Producto
+  type: http
+  seq: 7
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/productos/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"nombre_producto": "Hamburguesa Triple Queso Angus", "precio": 32000.00,
+      "disponible": true, "id_categoria": 1}'

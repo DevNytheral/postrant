@@ -1,0 +1,17 @@
+info:
+  name: Registrar Predicción
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/predicciones-ia'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"id_insumo": 1, "consumo_estimado": 18.5, "stock_recomendado": 25.0, "nivel_riesgo":
+      "medio", "estado": "pendiente", "horizonte_dias": 7, "observacion": "Demanda
+      proyectada para fin de semana"}'

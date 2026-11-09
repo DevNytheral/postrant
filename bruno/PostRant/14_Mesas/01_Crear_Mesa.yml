@@ -1,0 +1,16 @@
+info:
+  name: Crear Mesa
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/mesas'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"numero_mesa": "M-01", "capacidad": 4, "ubicacion": "Salón Principal",
+      "estado": "disponible"}'

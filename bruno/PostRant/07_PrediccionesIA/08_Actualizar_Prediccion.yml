@@ -1,0 +1,15 @@
+info:
+  name: Actualizar Predicción
+  type: http
+  seq: 8
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/predicciones-ia/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"estado": "aplicada", "observacion": "Orden de compra generada"}'

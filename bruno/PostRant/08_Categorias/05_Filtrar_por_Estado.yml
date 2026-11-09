@@ -1,0 +1,12 @@
+info:
+  name: Filtrar Categorías por Estado
+  type: http
+  seq: 5
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/categorias/estado/true'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

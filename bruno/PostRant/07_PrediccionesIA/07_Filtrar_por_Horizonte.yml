@@ -1,0 +1,10 @@
+info:
+  name: Filtrar por Horizonte
+  type: http
+  seq: 7
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/predicciones-ia/horizonte/7'
+  headers:
+  - name: Accept
+    value: application/json

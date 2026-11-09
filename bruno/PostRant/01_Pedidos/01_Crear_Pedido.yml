@@ -1,0 +1,15 @@
+info:
+  name: Crear Pedido
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/pedidos'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"mesa_id": 1, "mesero_id": 1}'

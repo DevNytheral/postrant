@@ -1,0 +1,12 @@
+info:
+  name: Eliminar Insumo
+  type: http
+  seq: 8
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/insumos/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

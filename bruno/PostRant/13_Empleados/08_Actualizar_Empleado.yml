@@ -1,0 +1,15 @@
+info:
+  name: Actualizar Empleado
+  type: http
+  seq: 8
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/empleados/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"nombres": "Sergio Alexander", "telefono": "3119998877", "estado": "activo"}'

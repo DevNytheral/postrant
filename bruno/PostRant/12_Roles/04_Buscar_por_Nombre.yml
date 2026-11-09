@@ -1,0 +1,12 @@
+info:
+  name: Buscar Rol por Nombre
+  type: http
+  seq: 4
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/roles/nombre/Administrador'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
