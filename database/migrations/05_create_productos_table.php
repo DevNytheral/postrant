@@ -9,20 +9,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('producto', function (Blueprint $table) {
-            $table->increments('id_producto');
+            $table->id();
             $table->string('nombre_producto', 150);
             $table->text('descripcion')->nullable();
             $table->decimal('precio', 12, 2);
             $table->boolean('disponible')->default(true);
-            $table->unsignedInteger('id_categoria');
-
-            $table->foreign('id_categoria')
-                  ->references('id_categoria')
-                  ->on('categoria')
-                  ->onDelete('restrict');
+            $table->unsignedBigInteger('id_categoria');
 
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('id_categoria')->references('id')->on('categoria')->onDelete('cascade');
         });
     }
 

@@ -3,28 +3,23 @@
 namespace App\Interfaces;
 
 use App\Models\ProductoInsumo;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Collection;
 
-interface Productos_InsumosInterface
+interface ProductoInsumoInterface
 {
-    /** Todas las reglas de receta, con producto e insumo cargados. */
-    public function listar(): Collection;
+    public function getAll(): Collection;
 
-    /** Receta (ficha técnica) de un producto: sus insumos y cantidades. */
-    public function listarPorProducto(int $idProducto): Collection;
+    public function getById(int $id): ?ProductoInsumo;
 
-    /** Productos que usan un insumo determinado. */
-    public function listarPorInsumo(int $idInsumo): Collection;
+    public function create(array $data): ProductoInsumo;
 
-    /** @throws \Illuminate\Database\Eloquent\ModelNotFoundException */
-    public function obtenerPorId(int $id): ProductoInsumo;
+    public function update(int $id, array $data): ?ProductoInsumo;
 
-    /**
-     * Agrega un insumo a la receta de un producto.
-     */
-    public function crear(array $data): ProductoInsumo;
+    public function delete(int $id): bool;
 
-    public function actualizar(ProductoInsumo $productoInsumo, array $data): ProductoInsumo;
+    public function findByProduct(int $id_producto): Collection;
 
-    public function eliminar(ProductoInsumo $productoInsumo): bool;
+    public function findBySupply(int $id_insumo): Collection;
+
+    public function findByQuantity(float $cantidad_requerida): Collection;
 }

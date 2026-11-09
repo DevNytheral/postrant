@@ -2,115 +2,109 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\RequestCategoria;
 use App\Services\CategoriaService;
-use App\Http\Requests\StoreCategoriaRequest;
-use App\Http\Requests\UpdateCategoriaRequest;
+use Illuminate\Http\JsonResponse;
 
-//actualizar/
-
-class CategoriaController
+class CategoriaController extends Controller
 {
-    public function __construct(private CategoriaService $categoriaService)
-    {
-    }
+    public function __construct(private CategoriaService $categoriaService) {}
 
-    // Traer todos los registros
-    public function index()
+    public function index(): JsonResponse
     {
         $registros = $this->categoriaService->getAll();
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se listaron las categorías correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Crear un registro
-    public function store(StoreCategoriaRequest $request)
+    public function store(RequestCategoria $request): JsonResponse
     {
-        $registroCategoria = $this->categoriaService->create(
-            $request->validated()
-        );
+        $registro = $this->categoriaService->create($request->validated());
 
         return response()->json([
+            'status' => 201,
             'message' => 'La categoría se creó correctamente',
-            'datosRegistrados' => $registroCategoria
+            'data' => $registro,
         ], 201);
     }
 
-    // Traer un registro por ID
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
-        $registro = $this->categoriaService->getById($id);
+        $registro = $this->categoriaService->getById((int) $id);
 
-        if (!$registro) {
+        if (! $registro) {
             return response()->json([
-                'message' => 'No se encontró la categoría con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la categoría con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se encontró la categoría correctamente',
-            'data' => $registro
+            'data' => $registro,
         ], 200);
     }
 
-    // Actualizar un registro
-    public function update(UpdateCategoriaRequest $request, string $id)
+    public function update(RequestCategoria $request, string $id): JsonResponse
     {
-        $registroActualizado = $this->categoriaService->update(
-            $id,
-            $request->validated()
-        );
+        $registroActualizado = $this->categoriaService->update((int) $id, $request->validated());
 
-        if (!$registroActualizado) {
+        if (! $registroActualizado) {
             return response()->json([
-                'message' => 'No se encontró la categoría con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la categoría con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'La categoría se actualizó correctamente',
-            'data' => $registroActualizado
+            'data' => $registroActualizado,
         ], 200);
     }
 
-    // Eliminar un registro
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-        $validar = $this->categoriaService->delete($id);
+        $eliminado = $this->categoriaService->delete((int) $id);
 
-        if (!$validar) {
+        if (! $eliminado) {
             return response()->json([
-                'message' => 'No se encontró la categoría con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la categoría con ese ID',
             ], 404);
         }
 
         return response()->json([
-            'message' => 'La categoría se eliminó correctamente'
+            'status' => 200,
+            'message' => 'La categoría se eliminó correctamente',
         ], 200);
     }
 
-    // Buscar categoría por nombre
-    public function findByName(string $nombre_categoria)
+    public function findByName(string $nombre_categoria): JsonResponse
     {
         $registros = $this->categoriaService->findByName($nombre_categoria);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron las categorías por nombre correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Buscar categorías por estado
-    public function findByState(bool $activa)
+    public function findByState(string $activa): JsonResponse
     {
-        $registros = $this->categoriaService->findByState($activa);
+        $estado = filter_var($activa, FILTER_VALIDATE_BOOLEAN);
+        $registros = $this->categoriaService->findByState($estado);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron las categorías por estado correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 }

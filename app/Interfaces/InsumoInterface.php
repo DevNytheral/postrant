@@ -2,11 +2,24 @@
 
 namespace App\Interfaces;
 
+use App\Models\Insumo;
+use Illuminate\Database\Eloquent\Collection;
+
 interface InsumoInterface
 {
-    public function findByName(string $nombre_insumo);
+    public function getAll(): Collection;
 
-    public function findByUnit(string $unidad_medida);
+    public function getById(int $id): ?Insumo;
 
-    public function findByStock(float $stock_actual);
+    public function create(array $data): Insumo;
+
+    public function update(int $id, array $data): ?Insumo;
+
+    public function delete(int $id): bool;
+
+    public function findByName(string $nombre_insumo): Collection;
+
+    public function findByUnit(string $unidad_medida): Collection;
+
+    public function findByStock(float $stock_actual): Collection;
 }

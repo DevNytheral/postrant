@@ -2,125 +2,120 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ProductosService;
-use App\Http\Requests\StoreProductoRequest;
-use App\Http\Requests\UpdateProductoRequest;
+use App\Http\Requests\RequestProducto;
+use App\Services\ProductoService;
+use Illuminate\Http\JsonResponse;
 
-class ProductoController
+class ProductoController extends Controller
 {
-    public function __construct(private ProductosService $productoService)
-    {
-    }
+    public function __construct(private ProductoService $productoService) {}
 
-    // Traer todos los registros
-    public function index()
+    public function index(): JsonResponse
     {
         $registros = $this->productoService->getAll();
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se listaron los productos correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Crear un registro
-    public function store(StoreProductoRequest $request)
+    public function store(RequestProducto $request): JsonResponse
     {
-        $registroProducto = $this->productoService->create(
-            $request->validated()
-        );
+        $registro = $this->productoService->create($request->validated());
 
         return response()->json([
+            'status' => 201,
             'message' => 'El producto se creó correctamente',
-            'datosRegistrados' => $registroProducto
+            'data' => $registro,
         ], 201);
     }
 
-    // Traer un registro por ID
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
         $registro = $this->productoService->getById((int) $id);
 
-        if (!$registro) {
+        if (! $registro) {
             return response()->json([
-                'message' => 'No se encontró el producto con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró el producto con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se encontró el producto correctamente',
-            'data' => $registro
+            'data' => $registro,
         ], 200);
     }
 
-    // Actualizar un registro
-    public function update(UpdateProductoRequest $request, string $id)
+    public function update(RequestProducto $request, string $id): JsonResponse
     {
-        $registroActualizado = $this->productoService->update(
-            (int) $id,
-            $request->validated()
-        );
+        $registroActualizado = $this->productoService->update((int) $id, $request->validated());
 
-        if (!$registroActualizado) {
+        if (! $registroActualizado) {
             return response()->json([
-                'message' => 'No se encontró el producto con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró el producto con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'El producto se actualizó correctamente',
-            'data' => $registroActualizado
+            'data' => $registroActualizado,
         ], 200);
     }
 
-    // Eliminar un registro
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-        $validar = $this->productoService->delete((int) $id);
+        $eliminado = $this->productoService->delete((int) $id);
 
-        if (!$validar) {
+        if (! $eliminado) {
             return response()->json([
-                'message' => 'No se encontró el producto con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró el producto con ese ID',
             ], 404);
         }
 
         return response()->json([
-            'message' => 'El producto se eliminó correctamente'
+            'status' => 200,
+            'message' => 'El producto se eliminó correctamente',
         ], 200);
     }
 
-    // Buscar por nombre
-    public function findByName(string $nombre_producto)
+    public function findByName(string $nombre_producto): JsonResponse
     {
         $registros = $this->productoService->findByName($nombre_producto);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron los productos por nombre correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Buscar por categoría
-    public function findByCategory(int $id_categoria)
+    public function findByCategory(int $id_categoria): JsonResponse
     {
         $registros = $this->productoService->findByCategory($id_categoria);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron los productos por categoría correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Buscar por disponibilidad
-    public function findByState(string $disponible)
+    public function findByState(string $disponible): JsonResponse
     {
         $estado = filter_var($disponible, FILTER_VALIDATE_BOOLEAN);
-
         $registros = $this->productoService->findByState($estado);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron los productos por disponibilidad correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 }

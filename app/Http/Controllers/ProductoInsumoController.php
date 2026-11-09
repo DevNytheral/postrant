@@ -2,123 +2,119 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RequestProductoInsumo;
 use App\Services\ProductoInsumoService;
-use App\Http\Requests\StoreProductoInsumoRequest;
-use App\Http\Requests\UpdateProductoInsumoRequest;
+use Illuminate\Http\JsonResponse;
 
-class ProductoInsumoController
+class ProductoInsumoController extends Controller
 {
-    public function __construct(private ProductoInsumoService $productoInsumoService)
-    {
-    }
+    public function __construct(private ProductoInsumoService $productoInsumoService) {}
 
-    // Traer todos los registros
-    public function index()
+    public function index(): JsonResponse
     {
         $registros = $this->productoInsumoService->getAll();
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se listaron las recetas correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Crear un registro
-    public function store(StoreProductoInsumoRequest $request)
+    public function store(RequestProductoInsumo $request): JsonResponse
     {
-        $registro = $this->productoInsumoService->create(
-            $request->validated()
-        );
+        $registro = $this->productoInsumoService->create($request->validated());
 
         return response()->json([
+            'status' => 201,
             'message' => 'La receta se creó correctamente',
-            'datosRegistrados' => $registro
+            'data' => $registro,
         ], 201);
     }
 
-    // Traer un registro por ID
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
         $registro = $this->productoInsumoService->getById((int) $id);
 
-        if (!$registro) {
+        if (! $registro) {
             return response()->json([
-                'message' => 'No se encontró la receta con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la receta con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se encontró la receta correctamente',
-            'data' => $registro
+            'data' => $registro,
         ], 200);
     }
 
-    // Actualizar un registro
-    public function update(UpdateProductoInsumoRequest $request, string $id)
+    public function update(RequestProductoInsumo $request, string $id): JsonResponse
     {
-        $registroActualizado = $this->productoInsumoService->update(
-            (int) $id,
-            $request->validated()
-        );
+        $registroActualizado = $this->productoInsumoService->update((int) $id, $request->validated());
 
-        if (!$registroActualizado) {
+        if (! $registroActualizado) {
             return response()->json([
-                'message' => 'No se encontró la receta con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la receta con ese ID',
             ], 404);
         }
 
         return response()->json([
+            'status' => 200,
             'message' => 'La receta se actualizó correctamente',
-            'data' => $registroActualizado
+            'data' => $registroActualizado,
         ], 200);
     }
 
-    // Eliminar un registro
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-        $validar = $this->productoInsumoService->delete((int) $id);
+        $eliminado = $this->productoInsumoService->delete((int) $id);
 
-        if (!$validar) {
+        if (! $eliminado) {
             return response()->json([
-                'message' => 'No se encontró la receta con ese ID'
+                'status' => 404,
+                'message' => 'No se encontró la receta con ese ID',
             ], 404);
         }
 
         return response()->json([
-            'message' => 'La receta se eliminó correctamente'
+            'status' => 200,
+            'message' => 'La receta se eliminó correctamente',
         ], 200);
     }
 
-    // Buscar por producto
-    public function findByProduct(int $id_producto)
+    public function findByProduct(int $id_producto): JsonResponse
     {
         $registros = $this->productoInsumoService->findByProduct($id_producto);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se listaron los insumos del producto correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Buscar por insumo
-    public function findBySupply(int $id_insumo)
+    public function findBySupply(int $id_insumo): JsonResponse
     {
         $registros = $this->productoInsumoService->findBySupply($id_insumo);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se listaron los productos del insumo correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 
-    // Buscar por cantidad requerida
-    public function findByQuantity(float $cantidad_requerida)
+    public function findByQuantity(float $cantidad_requerida): JsonResponse
     {
         $registros = $this->productoInsumoService->findByQuantity($cantidad_requerida);
 
         return response()->json([
+            'status' => 200,
             'message' => 'Se buscaron las recetas por cantidad correctamente',
-            'data' => $registros
+            'data' => $registros,
         ], 200);
     }
 }

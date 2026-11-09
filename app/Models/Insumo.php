@@ -12,8 +12,6 @@ class Insumo extends Model
 
     protected $table = 'insumo';
 
-    protected $primaryKey = 'id_insumo';
-
     protected $fillable = [
         'nombre_insumo',
         'unidad_medida',
@@ -23,14 +21,23 @@ class Insumo extends Model
     ];
 
     protected $casts = [
-        'stock_actual'            => 'decimal:3',
-        'stock_minimo'            => 'decimal:3',
+        'stock_actual' => 'decimal:3',
+        'stock_minimo' => 'decimal:3',
         'costo_unitario_promedio' => 'decimal:2',
     ];
 
-    // Relación: un insumo puede estar en varios registros de producto_insumo (recetas)
     public function productoInsumos()
     {
-        return $this->hasMany(ProductoInsumo::class, 'id_insumo', 'id_insumo');
+        return $this->hasMany(ProductoInsumo::class, 'id_insumo');
+    }
+
+    public function detalleCompras()
+    {
+        return $this->hasMany(DetalleCompra::class, 'id_insumo');
+    }
+
+    public function prediccionesIa()
+    {
+        return $this->hasMany(PrediccionIa::class, 'id_insumo');
     }
 }

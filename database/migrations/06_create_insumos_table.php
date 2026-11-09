@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('insumo', function (Blueprint $table) {
-            $table->increments('id_insumo');
+            $table->id();
             $table->string('nombre_insumo', 120)->unique();
             $table->string('unidad_medida', 20);
             $table->decimal('stock_actual', 12, 3)->default(0.000);

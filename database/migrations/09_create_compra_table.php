@@ -23,9 +23,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            // FK comentadas temporalmente para pruebas libres:
-            // $table->foreign('id_proveedor')->references('id')->on('proveedor')->onDelete('cascade');
-            // $table->foreign("id_empleado")->references("id")->on("empleado")->onDelete("cascade");
+            $table->foreign('id_proveedor')->references('id')->on('proveedor')->onDelete('cascade');
+            $table->foreign('id_empleado')->references('id')->on('empleado')->onDelete('cascade');
         });
     }
 

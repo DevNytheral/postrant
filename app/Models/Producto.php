@@ -12,8 +12,6 @@ class Producto extends Model
 
     protected $table = 'producto';
 
-    protected $primaryKey = 'id_producto';
-
     protected $fillable = [
         'nombre_producto',
         'descripcion',
@@ -23,13 +21,22 @@ class Producto extends Model
     ];
 
     protected $casts = [
-        'precio'     => 'decimal:2',
+        'precio' => 'decimal:2',
         'disponible' => 'boolean',
     ];
 
-    // Relación: un producto pertenece a una categoría
     public function categoria()
     {
-        return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
+        return $this->belongsTo(Categoria::class, 'id_categoria');
+    }
+
+    public function productoInsumos()
+    {
+        return $this->hasMany(ProductoInsumo::class, 'id_producto');
+    }
+
+    public function detallePedidos()
+    {
+        return $this->hasMany(DetallePedido::class, 'producto_id');
     }
 }

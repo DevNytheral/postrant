@@ -25,8 +25,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            // FK comentada temporalmente hasta que se cree la tabla 'insumo':
-            // $table->foreign("id_insumo")->references("id")->on("insumo")->onDelete("cascade");
+            $table->foreign('id_insumo')->references('id')->on('insumo')->onDelete('cascade');
         });
     }
 
