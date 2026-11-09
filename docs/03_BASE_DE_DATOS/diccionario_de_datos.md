@@ -221,14 +221,3 @@ Almacena los pronósticos de consumo y compras generados por el algoritmo de IA.
 | `nivel_riesgo` | ENUM('bajo', 'medio', 'critico') | NO | - | 'bajo' | Nivel de urgencia de adquisición. |
 | `estado` | ENUM('pendiente', 'aplicada', 'descartada') | NO | - | 'pendiente' | Estado de gestión de la recomendación. |
 | `observacion` | TEXT | SÍ | - | NULL | Explicación del modelo analítico. |
-
----
-
-### 15. Tabla: `password_reset_tokens`
-Almacena los tokens temporales criptográficos emitidos para el restablecimiento de contraseñas olvidadas (Soporte RF-003 / CU-03).
-
-| Columna | Tipo de Dato | Nulo | Clave | Valor por Defecto | Descripción |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| `correo` | VARCHAR(150) | NO | PK, FK | - | Correo del empleado solicitante (referencia a `empleado.correo`). |
-| `token` | VARCHAR(255) | NO | - | - | Token hash unívoco con vigencia temporal de 15 minutos. |
-| `created_at` | TIMESTAMP | NO | - | CURRENT_TIMESTAMP | Momento exacto de emisión para validar vencimiento. |

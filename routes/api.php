@@ -15,12 +15,7 @@ use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductoInsumoController;
 use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\RolController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 Route::prefix('v1')->group(function () {
     // -------------------------------------------------------------------------
@@ -29,12 +24,6 @@ Route::prefix('v1')->group(function () {
 
     // Autenticación
     Route::post('auth/login', [AuthController::class, 'login']);
-    Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword']);
-
-    Route::middleware('auth:sanctum')->group(function () {
-        Route::get('auth/me', [AuthController::class, 'me']);
-        Route::post('auth/logout', [AuthController::class, 'logout']);
-    });
 
     // Roles (RBAC)
     Route::apiResource('roles', RolController::class);

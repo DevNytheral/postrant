@@ -3,10 +3,7 @@
 namespace App\Services;
 
 use App\Interfaces\EmpleadoInterface;
-use App\Models\Empleado;
-use App\Models\PasswordResetToken;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class AuthService
 {
@@ -30,43 +27,10 @@ class AuthService
             ];
         }
 
-        $token = $empleado->createToken('postrant_auth_token')->plainTextToken;
-
         return [
             'status' => 200,
             'message' => 'Autenticación exitosa',
-            'token' => $token,
             'empleado' => $empleado,
-        ];
-    }
-
-    public function logout(Empleado $empleado): bool
-    {
-        if ($empleado->currentAccessToken()) {
-            $empleado->currentAccessToken()->delete();
-        }
-
-        return true;
-    }
-
-    public function forgotPassword(string $correo): array
-    {
-        $empleado = $this->empleadoRepository->findByCorreo($correo);
-
-        if ($empleado) {
-            $token = Str::random(64);
-            PasswordResetToken::updateOrCreate(
-                ['correo' => $correo],
-                [
-                    'token' => Hash::make($token),
-                    'created_at' => now(),
-                ]
-            );
-        }
-
-        return [
-            'status' => 200,
-            'message' => 'Si el correo está registrado, se ha enviado un enlace de recuperación.',
         ];
     }
 }

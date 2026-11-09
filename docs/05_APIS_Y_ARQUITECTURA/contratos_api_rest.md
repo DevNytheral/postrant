@@ -15,7 +15,7 @@ A continuación se documentan los contratos formales de comunicación HTTP entre
 ## 1. Módulo: Autenticación y Seguridad
 
 ### `POST /api/v1/auth/login` (CU-02)
-- **Descripción**: Autentica al empleado y emite un token de sesión JWT.
+- **Descripción**: Autentica al empleado validando sus credenciales (nombre de usuario o correo electrónico y contraseña encriptada).
 - **Request Body**:
   ```json
   {
@@ -26,29 +26,27 @@ A continuación se documentan los contratos formales de comunicación HTTP entre
 - **Response 200 OK**:
   ```json
   {
-    "status": "success",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "expires_in": 28800,
-    "user": {
+    "status": 200,
+    "message": "Autenticación exitosa",
+    "data": {
       "id_empleado": 1,
       "nombres": "Camilo",
       "apellidos": "Aricapa",
+      "correo": "camilo.admin@postrant.com",
       "rol": "Administrador"
     }
   }
   ```
-- **Errores**: `401 Unauthorized` (Credenciales inválidas), `403 Forbidden` (Usuario inactivo), `429 Too Many Requests` (Límite de intentos).
+- **Errores**: `401 Unauthorized` (Credenciales inválidas), `403 Forbidden` (Usuario inactivo).
 
-### `POST /api/v1/auth/forgot-password` (CU-03)
-- **Request Body**: `{"correo": "mesero1@postrant.com"}`
-- **Response 200 OK**: `{"message": "Si el correo está registrado, se ha enviado un enlace de recuperación."}`
+> *(Nota de Arquitectura: La persistencia de tokens de sesión y recuperación de contraseña por token CU-03 fue simplificada en el backend para priorizar la integración de las 14 entidades del dominio).*
 
 ---
 
 ## 2. Módulo: Salón y Mesas
 
 ### `GET /api/v1/salon/mesas-activas` (CU-09)
-- **Headers**: `Authorization: Bearer <token>`
+- **Headers**: `Accept: application/json`
 - **Response 200 OK**:
   ```json
   [
@@ -82,7 +80,7 @@ A continuación se documentan los contratos formales de comunicación HTTP entre
 ## 3. Módulo: Comandas y Pedidos
 
 ### `POST /api/v1/pedidos` (CU-08)
-- **Headers**: `Authorization: Bearer <token>`
+- **Headers**: `Accept: application/json`
 - **Request Body**:
   ```json
   {
@@ -131,7 +129,7 @@ A continuación se documentan los contratos formales de comunicación HTTP entre
 ## 4. Módulo: Caja y Facturación
 
 ### `POST /api/v1/pagos` (CU-10)
-- **Headers**: `Authorization: Bearer <token>`
+- **Headers**: `Accept: application/json`
 - **Request Body**:
   ```json
   {
@@ -169,7 +167,7 @@ A continuación se documentan los contratos formales de comunicación HTTP entre
 ## 5. Módulo: Compras y Abastecimiento
 
 ### `POST /api/v1/compras` (CU-07)
-- **Headers**: `Authorization: Bearer <token>`
+- **Headers**: `Accept: application/json`
 - **Request Body**:
   ```json
   {

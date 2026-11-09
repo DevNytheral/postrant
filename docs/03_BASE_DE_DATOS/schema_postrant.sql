@@ -235,17 +235,6 @@ CREATE TABLE prediccion_ia (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
-
--- -----------------------------------------------------------------------------
--- 15. TABLA: password_reset_tokens (Soporte RF-003 / CU-03)
--- -----------------------------------------------------------------------------
-CREATE TABLE password_reset_tokens (
-    correo VARCHAR(150) NOT NULL PRIMARY KEY,
-    token VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_pwd_correo FOREIGN KEY (correo) REFERENCES empleado(correo) ON UPDATE CASCADE ON DELETE CASCADE
-) ENGINE=InnoDB;
-
 -- ÍNDICES DE RENDIMIENTO Y CONSULTA
 -- -----------------------------------------------------------------------------
 CREATE INDEX idx_empleado_correo ON empleado(correo);

@@ -29,7 +29,6 @@ A continuación se presenta la notación estándar del modelo lógico relacional
 - **`PEDIDO`** (**`id_pedido`**, *codigo_pedido*, fecha_hora_apertura, fecha_hora_cierre, estado, subtotal, total, *`id_mesa`*, *`id_mesero`*)
 - **`DETALLE_PEDIDO`** (**`id_detalle`**, *`id_pedido`*, *`id_producto`*, cantidad, precio_unitario, subtotal, observaciones, estado)
 - **`PAGO`** (**`id_pago`**, *numero_comprobante*, tipo_comprobante, metodo_pago, subtotal, impoconsumo, propina, total_pagado, monto_efectivo, monto_electronico, fecha_pago, *`id_pedido`*, *`id_cajero`*, cliente_documento, cliente_nombre)
-- **`PASSWORD_RESET_TOKENS`** (**`correo`**, token, created_at)
 - **`PREDICCION_IA`** (**`id_prediccion`**, *`id_insumo`*, fecha_generacion, horizonte_dias, consumo_estimado, stock_recomendado, nivel_riesgo, estado, observacion)
 
 *Convenciones: **Negrita** = Clave Primaria (PK); Cursiva = Clave Única (UK); `id_fk` = Clave Foránea (FK).*

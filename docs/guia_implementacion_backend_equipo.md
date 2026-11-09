@@ -27,7 +27,7 @@ La asignación se estructuró evaluando la **complejidad funcional**, el **impac
 | **Camilo Aricapa** | **Líder del Proyecto** | **Ventas, Comandas y Facturación POS** | 1. `Pedido`<br>2. `DetallePedido`<br>3. `Pago` | [[RF_requerimientos_funcionales#RF-008\|RF-008]] (CU-08)<br>[[RF_requerimientos_funcionales#RF-010\|RF-010]] (CU-10)<br>[[RF_requerimientos_funcionales#RF-011\|RF-011]] (CU-11)<br>[[RF_requerimientos_funcionales#RF-012\|RF-012]] (CU-12/13) | **Muy Alta (Crítica)** |
 | **Jonnathan Maldonado** | Desarrollador Backend | **Abastecimiento, Inventario e Inteligencia Artificial** | 1. `Proveedor`<br>2. `Compra`<br>3. `DetalleCompra`<br>4. `PrediccionIa` | [[RF_requerimientos_funcionales#RF-007\|RF-007]] (CU-07)<br>[[RF_requerimientos_funcionales#RF-014\|RF-014]] (CU-14) | **Alta** |
 | **Sebastián Flores** | Desarrollador Backend | **Catálogo, Recetas y Materias Primas** | 1. `Categoria`<br>2. `Producto`<br>3. `Insumo`<br>4. `ProductoInsumo` | [[RF_requerimientos_funcionales#RF-005\|RF-005]] (CU-05)<br>[[RF_requerimientos_funcionales#RF-006\|RF-006]] (CU-06) | **Media - Alta** |
-| **Sergio Bermúdez** | Desarrollador Backend | **Seguridad, Identidad (RBAC) y Salón** | 1. `Rol`<br>2. `Empleado`<br>3. `PasswordResetToken`<br>4. `Mesa` | [[RF_requerimientos_funcionales#RF-001\|RF-001]] (CU-01)<br>[[RF_requerimientos_funcionales#RF-002\|RF-002]] (CU-02)<br>[[RF_requerimientos_funcionales#RF-003\|RF-003]] (CU-03)<br>[[RF_requerimientos_funcionales#RF-004\|RF-004]] (CU-04)<br>[[RF_requerimientos_funcionales#RF-009\|RF-009]] (CU-09) | **Media (Cimientos)** |
+| **Sergio Bermúdez** | Desarrollador Backend | **Seguridad, Identidad (RBAC) y Salón** | 1. `Rol`<br>2. `Empleado`<br>3. `Mesa` | [[RF_requerimientos_funcionales#RF-001\|RF-001]] (CU-01)<br>[[RF_requerimientos_funcionales#RF-002\|RF-002]] (CU-02)<br>[[RF_requerimientos_funcionales#RF-004\|RF-004]] (CU-04)<br>[[RF_requerimientos_funcionales#RF-009\|RF-009]] (CU-09) | **Media (Cimientos)** |
 
 ---
 
@@ -47,9 +47,9 @@ La asignación se estructuró evaluando la **complejidad funcional**, el **impac
   - Implementa la entidad asociativa de la Receta (`ProductoInsumo` / Ficha Técnica M:N), estableciendo las equivalencias y cantidades consumidas de cada materia prima por plato, base indispensable para que el módulo de ventas de Camilo pueda explosionar el descuento de inventario.
 
 * **Sergio Bermúdez**:
-  - Establece los cimientos del sistema: autenticación mediante tokens (Sanctum/JWT), control de acceso basado en roles (`Administrador`, `Mesero`, `Cajero`) y el ciclo de vida de usuarios.
-  - Configura el mecanismo de tokens de restablecimiento de contraseña con expiración a 15 minutos (`PasswordResetToken`).
+  - Establece los cimientos del sistema: autenticación directa de empleados, control de acceso basado en roles (`Administrador`, `Mesero`, `Cajero`) y el ciclo de vida de usuarios.
   - Desarrolla la gestión física y de estados del salón (`Mesa`), exponiendo el endpoint en vivo de mesas activas (`CU-09`) que consumen meseros y administradores.
+  - *(Nota: Los mecanismos de tokens Bearer/Sanctum y tokens de reseteo fueron simplificados y desacoplados en esta fase del prototipo para concentrar la arquitectura en la lógica del negocio).*
 
 ---
 
@@ -649,25 +649,22 @@ php artisan make:controller Api/V1/ProductoInsumoController --api
 
 ### 📌 Sergio Bermúdez
 > **Módulo**: Seguridad, Identidad (RBAC) y Salón  
-> **Entidades a Cargo**: `Rol`, `Empleado`, `PasswordResetToken`, `Mesa`
+> **Entidades a Cargo**: `Rol`, `Empleado`, `Mesa`
 
 ```bash
 # Modelos y Migraciones
 php artisan make:model Rol -m
 php artisan make:model Empleado -m
-php artisan make:model PasswordResetToken -m
 php artisan make:model Mesa -m
 
 # Interfaces de Repositorio
 php artisan make:interface Repositories/Contracts/RolRepositoryInterface
 php artisan make:interface Repositories/Contracts/EmpleadoRepositoryInterface
-php artisan make:interface Repositories/Contracts/PasswordResetTokenRepositoryInterface
 php artisan make:interface Repositories/Contracts/MesaRepositoryInterface
 
 # Implementaciones Eloquent de Repositorio
 php artisan make:class Repositories/Eloquent/RolRepository
 php artisan make:class Repositories/Eloquent/EmpleadoRepository
-php artisan make:class Repositories/Eloquent/PasswordResetTokenRepository
 php artisan make:class Repositories/Eloquent/MesaRepository
 
 # Servicios de Negocio
@@ -677,18 +674,10 @@ php artisan make:class Services/AuthService
 php artisan make:class Services/MesaService
 
 # Form Requests
-php artisan make:request Rol/StoreRolRequest
-php artisan make:request Empleado/StoreEmpleadoRequest
-php artisan make:request Empleado/UpdateEmpleadoRequest
-php artisan make:request Auth/LoginRequest
-php artisan make:request Auth/ForgotPasswordRequest
-php artisan make:request Mesa/StoreMesaRequest
-php artisan make:request Mesa/UpdateMesaRequest
-
-# API Resources
-php artisan make:resource RolResource
-php artisan make:resource EmpleadoResource
-php artisan make:resource MesaResource
+php artisan make:request RequestRol
+php artisan make:request RequestEmpleado
+php artisan make:request RequestLogin
+php artisan make:request RequestMesa
 
 # Controladores API
 php artisan make:controller Api/V1/RolController --api
@@ -708,11 +697,21 @@ php artisan make:controller Api/V1/MesaController --api
      - `feat/sebastian-productos-insumos`
      - `feat/sergio-auth-mesas`
 2. **Orden Estricto de Ejecución de Migraciones**:
-   - Para evitar fallos de claves foráneas (`errno 150`), las migraciones deben ejecutarse en este orden cronológico:
-     1. **Tablas independientes**: `rol`, `mesa`, `categoria`, `insumo`, `proveedor`.
-     2. **Tablas de segundo nivel**: `empleado`, `producto`, `compra`, `password_reset_tokens`.
-     3. **Tablas asociativas y dependientes**: `producto_insumo`, `detalle_compra`, `pedido`.
-     4. **Tablas transaccionales finales**: `detalle_pedido`, `pago`, `prediccion_ia`.
+   - Para evitar fallos de claves foráneas (`errno 150`), las migraciones se ejecutan en este orden cronológico secuencial:
+     1. `01_create_rol_table.php` (`rol`)
+     2. `02_create_empleado_table.php` (`empleado` -> FK a `rol`)
+     3. `03_create_mesa_table.php` (`mesa`)
+     4. `04_create_categorias_table.php` (`categoria`)
+     5. `05_create_productos_table.php` (`producto` -> FK a `categoria`)
+     6. `06_create_insumos_table.php` (`insumo`)
+     7. `07_create_producto_insumos_table.php` (`producto_insumo` -> FKs a `producto`, `insumo`)
+     8. `08_create_proveedor_table.php` (`proveedor`)
+     9. `09_create_compra_table.php` (`compra` -> FKs a `proveedor`, `empleado`)
+     10. `10_create_detalle_compra.php` (`detalle_compra` -> FKs a `compra`, `insumo`)
+     11. `11_create_pedidos_table.php` (`pedidos` -> FKs a `mesa`, `empleado`)
+     12. `12_create_detalle_pedidos_table.php` (`detalle_pedidos` -> FKs a `pedidos`, `producto`)
+     13. `13_create_pagos_table.php` (`pagos` -> FKs a `pedidos`, `empleado`)
+     14. `14_create_prediccion_ia.php` (`prediccion_ia` -> FK a `insumo`)
 3. **Validación Previa al Pull Request**:
    - Ejecutar el linter y pruebas antes de hacer commit:
      ```bash

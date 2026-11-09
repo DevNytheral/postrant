@@ -16,7 +16,6 @@ erDiagram
     EMPLEADO ||--o{ PEDIDO : "atiende como mesero (1:N)"
     EMPLEADO ||--o{ PAGO : "liquida como cajero (1:N)"
     EMPLEADO ||--o{ COMPRA : "recibe compra (1:N)"
-    EMPLEADO ||--o{ PASSWORD_RESET_TOKENS : "solicita recuperacion (1:N)"
 
     MESA ||--o{ PEDIDO : "aloja a lo largo del tiempo (1:N)"
 
@@ -163,13 +162,6 @@ erDiagram
         int id_cajero FK
         string cliente_documento
         string cliente_nombre
-    }
-
-    
-    PASSWORD_RESET_TOKENS {
-        string correo PK, FK
-        string token
-        datetime created_at
     }
 
     PREDICCION_IA {
