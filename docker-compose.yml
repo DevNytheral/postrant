@@ -8,11 +8,11 @@ services:
     volumes:
       - .:/var/www/html
     environment:
-      DB_CONNECTION: mysql
+      DB_CONNECTION: pgsql
       DB_HOST: db
-      DB_PORT: 3306
+      DB_PORT: 5432
       DB_DATABASE: postrant
-      DB_USERNAME: root
+      DB_USERNAME: postgres
       DB_PASSWORD: 123
     ports:
       - "8000:8000"
@@ -22,28 +22,32 @@ services:
     networks:
       - red_api
   db: 
-    image: mysql:latest
-    container_name: mysql_container
+    image: postgres:latest
+    container_name: postgres_container
     environment:
-      - MYSQL_ROOT_PASSWORD=123
-      - MYSQL_DATABASE=postrant
+      - POSTGRES_DB=postrant
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=123
     ports:
-      - "3307:3306"
+      - "5432:5432"
     networks:
       - red_api
     volumes:
-      - mysql_data_api:/var/lib/mysql
-  phpmyadmin:
-    image: phpmyadmin:latest
-    container_name: phpmyadmin_container
+      - postgres_data_api:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_container
     environment:
-      - PMA_HOST=mysql_container
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
     ports:
       - "8081:80"
+    depends_on:
+      - db
     networks:
       - red_api
 volumes:
-  mysql_data_api:
+  postgres_data_api:
 networks:
   red_api:
     driver: bridge
