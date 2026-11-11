@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 ## 1. Precondiciones
-El Administrador debe tener a mano la factura física o electrónica del proveedor.
+El Administrador debe tener a mano la factura física o comercial del proveedor.
 
 ---
 

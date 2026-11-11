@@ -49,12 +49,12 @@ El pedido debe estar en estado `en_cuenta` (o solicitado para pago) con sus íte
 1. El Cajero selecciona la mesa o pedido a liquidar.
 2. El sistema recupera los detalles del pedido, calcula el subtotal y aplica la base de liquidación.
 3. El sistema desglosa automáticamente el Impuesto Nacional al Consumo (8%) y calcula el valor de propina voluntaria sugerida (10%).
-4. El Cajero consulta al comensal si desea incluir la propina voluntaria y solicita datos fiscales si requiere factura con identificación (Cédula/NIT, Nombre).
+4. El Cajero consulta al comensal si desea incluir la propina voluntaria y solicita datos si requiere comprobante con identificación (Cédula/NIT, Nombre).
 5. El Cajero selecciona el método de pago: Efectivo, Tarjeta Débito, Tarjeta Crédito o Transferencia Digital.
 6. Si el pago es en efectivo, el Cajero digita el monto recibido y el sistema calcula inmediatamente el cambio o devuelta.
 7. El Cajero confirma la transacción.
 8. El sistema ejecuta una transacción ACID: persiste el registro en `pago` con número de comprobante único, actualiza el pedido a `pagado` y libera la mesa a estado `disponible`.
-9. El sistema genera y muestra el comprobante fiscal listo para imprimir.
+9. El sistema genera y muestra el comprobante/ticket POS listo para imprimir.
 
 ---
 

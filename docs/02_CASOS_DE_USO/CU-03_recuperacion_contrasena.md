@@ -13,6 +13,9 @@ tags: [caso-de-uso, uml, postrant]
 
 # Caso de Uso: CU-03 – Recuperación de Contraseña
 
+> [!NOTE]
+> **Estado en Prototipo Backend:** Caso de uso pospuesto para una fase posterior. La tabla `password_reset_tokens` y el flujo de tokens por correo fueron desacoplados para enfocar el prototipo en las 14 entidades principales del restaurante.
+
 | Metadato | Detalle |
 | :--- | :--- |
 | **Identificador** | `CU-03` |

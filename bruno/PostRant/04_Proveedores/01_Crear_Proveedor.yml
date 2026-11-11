@@ -1,0 +1,17 @@
+info:
+  name: Crear Proveedor
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/proveedores'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"nit": "900123456-1", "razon_social": "Distribuidora Av\u00edcola del
+      Valle", "contacto": "Pedro Perez", "telefono": "3119876543", "correo": "ventas@avicolavalle.com",
+      "direccion": "Carrera 15 # 20-30", "estado": "activo"}'

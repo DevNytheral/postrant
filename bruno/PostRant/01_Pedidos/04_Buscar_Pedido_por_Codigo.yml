@@ -1,0 +1,10 @@
+info:
+  name: Buscar Pedido por Código
+  type: http
+  seq: 4
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/pedidos/codigo/ORD-20261109-001'
+  headers:
+  - name: Accept
+    value: application/json

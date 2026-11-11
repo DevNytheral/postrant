@@ -17,19 +17,18 @@ El diseño del modelo de datos de **PostRant** ha sido estructurado y auditado r
 A continuación se presenta la notación estándar del modelo lógico relacional:
 
 - **`ROL`** (**`id_rol`**, nombre_rol, descripcion)
-- **`EMPLEADO`** (**`id_empleado`**, nombres, apellidos, *num_identificacion*, telefono, *correo*, *nombre_usuario*, password_hash, estado, fecha_ingreso, *`id_rol`*)
+- **`USUARIO`** (**`id_usuario`**, nombres, apellidos, *num_identificacion*, telefono, *correo*, *nombre_usuario*, password_hash, estado, fecha_ingreso, *`id_rol`*) *(representa al empleado/usuario del sistema; en BD física tabla `empleado`)*
 - **`MESA`** (**`id_mesa`**, *numero_mesa*, capacidad, ubicacion, estado)
 - **`CATEGORIA`** (**`id_categoria`**, *nombre_categoria*, descripcion, activa)
 - **`PRODUCTO`** (**`id_producto`**, nombre_producto, descripcion, precio, disponible, *`id_categoria`*)
 - **`INSUMO`** (**`id_insumo`**, *nombre_insumo*, unidad_medida, stock_actual, stock_minimo, costo_unitario_promedio)
 - **`PRODUCTO_INSUMO`** (**`id_producto_insumo`**, *`id_producto`*, *`id_insumo`*, cantidad_requerida)
 - **`PROVEEDOR`** (**`id_proveedor`**, *nit*, razon_social, contacto, telefono, correo, direccion, estado)
-- **`COMPRA`** (**`id_compra`**, numero_factura_proveedor, fecha_compra, total_compra, *`id_proveedor`*, *`id_empleado`*)
+- **`COMPRA`** (**`id_compra`**, numero_factura_proveedor, fecha_compra, total_compra, *`id_proveedor`*, *`id_usuario`* [id_empleado])
 - **`DETALLE_COMPRA`** (**`id_detalle_compra`**, *`id_compra`*, *`id_insumo`*, cantidad_comprada, precio_unitario, subtotal)
-- **`PEDIDO`** (**`id_pedido`**, *codigo_pedido*, fecha_hora_apertura, fecha_hora_cierre, estado, subtotal, total, *`id_mesa`*, *`id_mesero`*)
+- **`PEDIDO`** (**`id_pedido`**, *codigo_pedido*, fecha_hora_apertura, fecha_hora_cierre, estado, subtotal, total, *`id_mesa`*, *`id_usuario`* [id_mesero])
 - **`DETALLE_PEDIDO`** (**`id_detalle`**, *`id_pedido`*, *`id_producto`*, cantidad, precio_unitario, subtotal, observaciones, estado)
-- **`PAGO`** (**`id_pago`**, *numero_comprobante*, tipo_comprobante, metodo_pago, subtotal, impoconsumo, propina, total_pagado, monto_efectivo, monto_electronico, fecha_pago, *`id_pedido`*, *`id_cajero`*, cliente_documento, cliente_nombre)
-- **`PASSWORD_RESET_TOKENS`** (**`correo`**, token, created_at)
+- **`PAGO`** (**`id_pago`**, *numero_comprobante*, tipo_comprobante, metodo_pago, subtotal, impoconsumo, propina, total_pagado, monto_efectivo, monto_electronico, fecha_pago, *`id_pedido`*, *`id_usuario`* [id_cajero], cliente_documento, cliente_nombre)
 - **`PREDICCION_IA`** (**`id_prediccion`**, *`id_insumo`*, fecha_generacion, horizonte_dias, consumo_estimado, stock_recomendado, nivel_riesgo, estado, observacion)
 
 *Convenciones: **Negrita** = Clave Primaria (PK); Cursiva = Clave Única (UK); `id_fk` = Clave Foránea (FK).*

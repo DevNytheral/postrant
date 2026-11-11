@@ -1,0 +1,12 @@
+info:
+  name: Filtrar por Unidad de Medida
+  type: http
+  seq: 5
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/insumos/unidad/kg'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

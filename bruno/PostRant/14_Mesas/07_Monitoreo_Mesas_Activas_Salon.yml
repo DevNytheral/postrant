@@ -1,0 +1,12 @@
+info:
+  name: Monitoreo Mesas Activas Salón (CU-09)
+  type: http
+  seq: 7
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/salon/mesas-activas'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

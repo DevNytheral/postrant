@@ -23,22 +23,28 @@ Almacena los perfiles de acceso y permisos predeterminados en el sistema.
 
 ---
 
-### 2. Tabla: `empleado`
-Almacena la información de los trabajadores con credenciales de acceso al software.
+### 2. Tabla: `usuario` (Empleado)
+Almacena la información de los usuarios del sistema (empleados y administradores con credenciales de acceso y autenticación al software).
+
+> **Alineación DER vs. Base de Datos Física**:
+> En el Diagrama Entidad-Relación (DER) conceptual y en el modelo lógico se modela bajo el nombre **`USUARIO`** (con clave primaria `id_usuario`), mientras que en el esquema de base de datos MySQL y en las migraciones de Laravel se implementa físicamente como la tabla **`empleado`** (con clave primaria `id`), unificando el perfil de talento humano con la autenticación del sistema.
 
 | Columna | Tipo de Dato | Nulo | Clave | Valor por Defecto | Descripción |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| `id_empleado` | INT UNSIGNED AUTO_INCREMENT | NO | PK | - | Identificador único del empleado. |
-| `nombres` | VARCHAR(100) | NO | - | - | Nombres del empleado. |
-| `apellidos` | VARCHAR(100) | NO | - | - | Apellidos del empleado. |
-| `num_identificacion` | VARCHAR(20) | NO | UK | - | Cédula de ciudadanía o extranjería única. |
-| `telefono` | VARCHAR(20) | SÍ | - | NULL | Número telefónico de contacto. |
-| `correo` | VARCHAR(150) | NO | UK | - | Correo electrónico para notificaciones y login. |
-| `nombre_usuario` | VARCHAR(50) | NO | UK | - | Nombre de usuario para iniciar sesión. |
-| `password_hash` | VARCHAR(255) | NO | - | - | Hash criptográfico de la contraseña (Bcrypt/Argon2). |
-| `estado` | ENUM('activo', 'inactivo') | NO | - | 'activo' | Estado operativo de la cuenta del trabajador. |
-| `fecha_ingreso` | DATE | NO | - | CURRENT_DATE | Fecha de vinculación laboral. |
-| `id_rol` | INT UNSIGNED | NO | FK | - | Clave foránea referenciando a `rol(id_rol)`. |
+| `id_usuario` / `id` | BIGINT UNSIGNED AUTO_INCREMENT | NO | PK | - | Identificador único del usuario / empleado (PK). |
+| `nombres` | VARCHAR(100) | NO | - | - | Nombres del empleado / usuario. |
+| `apellidos` | VARCHAR(100) | NO | - | - | Apellidos del empleado / usuario. |
+| `num_identificacion` | VARCHAR(20) | NO | UK | - | Cédula de ciudadanía o documento de identidad único. |
+| `telefono` | VARCHAR(20) | SÍ | - | NULL | Número telefónico o WhatsApp de contacto personal. |
+| `correo` | VARCHAR(150) | NO | UK | - | Correo electrónico para notificaciones y login único. |
+| `nombre_usuario` | VARCHAR(50) | NO | UK | - | Nombre de usuario único para inicio de sesión en el sistema. |
+| `password` (`password_hash`) | VARCHAR(255) | NO | - | - | Hash criptográfico seguro de la contraseña (Bcrypt / Argon2id). |
+| `estado` | ENUM('activo', 'inactivo') | NO | - | 'activo' | Estado operativo de la cuenta del trabajador (activo/inactivo). |
+| `fecha_ingreso` | DATE | NO | - | CURRENT_DATE | Fecha de vinculación laboral o alta en el sistema. |
+| `id_rol` | BIGINT UNSIGNED | NO | FK | - | Clave foránea que referencia al perfil en `rol(id)` / `rol(id_rol)`. |
+| `created_at` | TIMESTAMP | SÍ | - | CURRENT_TIMESTAMP | Fecha y hora en la que se creó el registro del usuario. |
+| `updated_at` | TIMESTAMP | SÍ | - | CURRENT_TIMESTAMP | Fecha y hora de la última modificación de los datos. |
+| `deleted_at` | TIMESTAMP | SÍ | - | NULL | Fecha y hora del borrado lógico (*Soft Delete*). |
 
 ---
 
@@ -133,7 +139,7 @@ Cabecera de facturas de adquisición de insumos para bodega.
 | `fecha_compra` | DATETIME | NO | - | CURRENT_TIMESTAMP | Fecha y hora en que se ingresó la compra. |
 | `total_compra` | DECIMAL(12, 2) | NO | - | 0.00 | Importe total liquidado de la factura. |
 | `id_proveedor` | INT UNSIGNED | NO | FK | - | Referencia a `proveedor(id_proveedor)`. |
-| `id_empleado` | INT UNSIGNED | NO | FK | - | Referencia al empleado receptor en bodega. |
+| `id_usuario` / `id_empleado` | BIGINT UNSIGNED | NO | FK | - | Referencia al usuario/empleado receptor en bodega (`usuario.id_usuario` / `empleado.id`). |
 
 ---
 
@@ -164,7 +170,7 @@ Registra la orden activa o comanda de consumo asociada a una mesa.
 | `subtotal` | DECIMAL(12, 2) | NO | - | 0.00 | Sumatoria de los detalles de pedido. |
 | `total` | DECIMAL(12, 2) | NO | - | 0.00 | Total proyectado con impuestos incluidos. |
 | `id_mesa` | INT UNSIGNED | NO | FK | - | Referencia a `mesa(id_mesa)`. |
-| `id_mesero` | INT UNSIGNED | NO | FK | - | Referencia a `empleado(id_empleado)`. |
+| `id_usuario` / `id_mesero` (`mesero_id`) | BIGINT UNSIGNED | NO | FK | - | Referencia al mesero (usuario/empleado) que atendió la orden (`usuario.id_usuario` / `empleado.id`). |
 
 ---
 
@@ -190,8 +196,8 @@ Almacena la liquidación financiera y fiscal que cancela una comanda.
 | Columna | Tipo de Dato | Nulo | Clave | Valor por Defecto | Descripción |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | `id_pago` | INT UNSIGNED AUTO_INCREMENT | NO | PK | - | Identificador único de la transacción de pago. |
-| `numero_comprobante` | VARCHAR(50) | NO | UK | - | Consecutivo fiscal de factura o recibo POS. |
-| `tipo_comprobante` | ENUM('ticket_pos', 'factura_electronica') | NO | - | 'ticket_pos' | Tipo de documento emitido. |
+| `numero_comprobante` | VARCHAR(50) | NO | UK | - | Consecutivo de recibo o comprobante POS. |
+| `tipo_comprobante` | VARCHAR(20) | NO | - | 'ticket_pos' | Tipo de documento emitido ('ticket_pos'). |
 | `metodo_pago` | ENUM('efectivo', 'tarjeta_debito', 'tarjeta_credito', 'transferencia_qr', 'mixto') | NO | - | 'efectivo' | Medio de cancelación del valor. |
 | `subtotal` | DECIMAL(12, 2) | NO | - | - | Base imponible sin impuestos. |
 | `impoconsumo` | DECIMAL(12, 2) | NO | - | 0.00 | Impuesto al consumo del 8% liquidado. |
@@ -201,9 +207,9 @@ Almacena la liquidación financiera y fiscal que cancela una comanda.
 | `monto_electronico` | DECIMAL(12, 2) | NO | - | 0.00 | Porción pagada por tarjeta o QR (para cuadre de datáfono). |
 | `fecha_pago` | DATETIME | NO | - | CURRENT_TIMESTAMP | Fecha y hora exacta de la transacción. |
 | `id_pedido` | INT UNSIGNED | NO | FK, UK | - | Referencia al pedido saldado (relación 1:1). |
-| `id_cajero` | INT UNSIGNED | NO | FK | - | Empleado responsable del cobro en caja. |
-| `cliente_documento` | VARCHAR(30) | SÍ | - | NULL | Documento fiscal del cliente (NIT/Cédula) para factura. |
-| `cliente_nombre` | VARCHAR(150) | SÍ | - | NULL | Razón social o nombre del comensal facturado. |
+| `id_usuario` / `id_cajero` (`cajero_id`) | BIGINT UNSIGNED | NO | FK | - | Referencia al usuario/cajero responsable del cobro en caja (`usuario.id_usuario` / `empleado.id`). |
+| `cliente_documento` | VARCHAR(30) | SÍ | - | NULL | Documento del cliente (NIT/Cédula) para el comprobante. |
+| `cliente_nombre` | VARCHAR(150) | SÍ | - | NULL | Razón social o nombre del comensal. |
 
 ---
 
@@ -221,14 +227,3 @@ Almacena los pronósticos de consumo y compras generados por el algoritmo de IA.
 | `nivel_riesgo` | ENUM('bajo', 'medio', 'critico') | NO | - | 'bajo' | Nivel de urgencia de adquisición. |
 | `estado` | ENUM('pendiente', 'aplicada', 'descartada') | NO | - | 'pendiente' | Estado de gestión de la recomendación. |
 | `observacion` | TEXT | SÍ | - | NULL | Explicación del modelo analítico. |
-
----
-
-### 15. Tabla: `password_reset_tokens`
-Almacena los tokens temporales criptográficos emitidos para el restablecimiento de contraseñas olvidadas (Soporte RF-003 / CU-03).
-
-| Columna | Tipo de Dato | Nulo | Clave | Valor por Defecto | Descripción |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| `correo` | VARCHAR(150) | NO | PK, FK | - | Correo del empleado solicitante (referencia a `empleado.correo`). |
-| `token` | VARCHAR(255) | NO | - | - | Token hash unívoco con vigencia temporal de 15 minutos. |
-| `created_at` | TIMESTAMP | NO | - | CURRENT_TIMESTAMP | Momento exacto de emisión para validar vencimiento. |

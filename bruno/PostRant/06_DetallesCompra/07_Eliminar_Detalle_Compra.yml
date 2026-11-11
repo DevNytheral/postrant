@@ -1,0 +1,10 @@
+info:
+  name: Eliminar Detalle de Compra
+  type: http
+  seq: 7
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/detalles-compra/1'
+  headers:
+  - name: Accept
+    value: application/json

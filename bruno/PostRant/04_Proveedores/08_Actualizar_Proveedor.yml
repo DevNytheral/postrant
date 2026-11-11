@@ -1,0 +1,15 @@
+info:
+  name: Actualizar Proveedor
+  type: http
+  seq: 8
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/proveedores/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"telefono": "3158889900", "contacto": "Carlos Gomez"}'

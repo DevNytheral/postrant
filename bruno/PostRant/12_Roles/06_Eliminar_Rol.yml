@@ -1,0 +1,12 @@
+info:
+  name: Eliminar Rol
+  type: http
+  seq: 6
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/roles/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

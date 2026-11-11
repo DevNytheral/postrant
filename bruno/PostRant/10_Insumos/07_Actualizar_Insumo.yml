@@ -1,0 +1,16 @@
+info:
+  name: Actualizar Insumo
+  type: http
+  seq: 7
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/insumos/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"nombre_insumo": "Carne Molida Angus Premium", "unidad_medida": "kg",
+      "stock_actual": 50.000, "stock_minimo": 12.000, "costo_unitario_promedio": 26500.00}'

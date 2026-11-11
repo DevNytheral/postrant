@@ -14,15 +14,15 @@ A continuación se presentan los 14 Diagramas de Secuencia en código **Mermaid.
 
 ### SEC-01: Registro y Gestión de Empleados
 - **Actor Principal**: Administrador
-- **Controlador API**: `AdminController` | **Servicio**: `EmpleadoService`
+- **Controlador API**: `UsuarioController` | **Servicio**: `UsuarioService`
 
 ```mermaid
 sequenceDiagram
     autonumber
 actor Admin as Administrador
     participant UI as Frontend Web
-    participant API as AdminController
-    participant Svc as EmpleadoService
+    participant API as UsuarioController
+    participant Svc as UsuarioService
     participant DB as Base de Datos
 
     Admin->>UI: Ingresa datos nuevo empleado (doc, correo, usuario, clave, rol)
@@ -348,7 +348,7 @@ actor Cajero as Cajero
     Svc->>DB: UPDATE pedido SET estado = 'pagado', fecha_hora_cierre = NOW() WHERE id_pedido = ?
     Svc->>DB: UPDATE mesa SET estado = 'disponible' WHERE id_mesa = (SELECT id_mesa FROM pedido WHERE id_pedido = ?)
     Svc->>DB: COMMIT TRANSACTION
-    API-->>UI: 201 Created + FacturaDTO
+    API-->>UI: 201 Created + ComprobanteDTO
     UI-->>Cajero: Comprobante generado y mesa liberada
 ```
 

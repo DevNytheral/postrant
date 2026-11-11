@@ -1,0 +1,12 @@
+info:
+  name: Filtrar Productos por Categoría
+  type: http
+  seq: 5
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/productos/categoria/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json

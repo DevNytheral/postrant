@@ -1,0 +1,10 @@
+info:
+  name: Eliminar Pedido
+  type: http
+  seq: 10
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/pedidos/1'
+  headers:
+  - name: Accept
+    value: application/json

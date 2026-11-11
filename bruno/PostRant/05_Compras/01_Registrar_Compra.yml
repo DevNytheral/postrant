@@ -1,0 +1,16 @@
+info:
+  name: Registrar Compra
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/compras'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"id_proveedor": 1, "id_empleado": 1, "numero_factura_proveedor": "FAC-PROV-001",
+      "total_compra": 0.0}'

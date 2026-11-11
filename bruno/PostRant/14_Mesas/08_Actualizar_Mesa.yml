@@ -1,0 +1,16 @@
+info:
+  name: Actualizar Mesa
+  type: http
+  seq: 8
+http:
+  method: PUT
+  url: '{{baseUrl}}/api/v1/mesas/1'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"numero_mesa": "M-01", "capacidad": 6, "ubicacion": "Terraza VIP", "estado":
+      "ocupada"}'

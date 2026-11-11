@@ -1,0 +1,16 @@
+info:
+  name: Agregar Ítem a Pedido
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/detalles-pedido'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: '{"pedido_id": 1, "producto_id": 1, "cantidad": 2, "precio_unitario": 25000.0,
+      "observaciones": "Sin cebolla"}'
