@@ -44,9 +44,7 @@ class PedidoService
 
             $pedido = $this->pedidoRepository->create($data);
 
-            if (Schema::hasTable('mesas')) {
-                DB::table('mesas')->where('id', $mesaId)->update(['estado' => 'ocupada']);
-            }
+            $this->actualizarEstadoMesa((int) $mesaId, 'ocupada');
 
             return $pedido;
         });
@@ -88,9 +86,7 @@ class PedidoService
             $this->pedidoRepository->recalculateTotals($id);
             $actualizado = $this->pedidoRepository->update($id, ['estado' => 'en_cuenta']);
 
-            if (Schema::hasTable('mesas')) {
-                DB::table('mesas')->where('id', $pedido->mesa_id)->update(['estado' => 'en_cuenta']);
-            }
+            $this->actualizarEstadoMesa((int) $pedido->mesa_id, 'en_cuenta');
 
             return $actualizado;
         });
@@ -110,11 +106,16 @@ class PedidoService
                 'estado' => 'cancelado',
             ]);
 
-            if (Schema::hasTable('mesas')) {
-                DB::table('mesas')->where('id', $pedido->mesa_id)->update(['estado' => 'disponible']);
-            }
+            $this->actualizarEstadoMesa((int) $pedido->mesa_id, 'disponible');
 
             return $actualizado;
         });
+    }
+
+    private function actualizarEstadoMesa(int $mesaId, string $estado): void
+    {
+        if (Schema::hasTable('mesa')) {
+            DB::table('mesa')->where('id', $mesaId)->update(['estado' => $estado]);
+        }
     }
 }

@@ -132,7 +132,7 @@ erDiagram
         decimal subtotal
         decimal total
         int id_mesa FK
-        int id_USUARIO FK
+        int id_usuario FK
     }
 
     DETALLE_PEDIDO {

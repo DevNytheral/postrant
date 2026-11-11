@@ -26,6 +26,7 @@ class RequestCompra extends FormRequest
             'id_empleado' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
+                'exists:usuario,id',
             ],
             'numero_factura_proveedor' => [
                 $isUpdate ? 'sometimes' : 'required',

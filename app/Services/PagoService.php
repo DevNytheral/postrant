@@ -101,8 +101,8 @@ class PagoService
                 'total' => $totalPagado,
             ]);
 
-            if (Schema::hasTable('mesas')) {
-                DB::table('mesas')->where('id', $pedido->mesa_id)->update(['estado' => 'disponible']);
+            if (Schema::hasTable('mesa')) {
+                DB::table('mesa')->where('id', $pedido->mesa_id)->update(['estado' => 'disponible']);
             }
 
             return $pago;

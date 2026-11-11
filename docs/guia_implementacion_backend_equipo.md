@@ -27,7 +27,7 @@ La asignación se estructuró evaluando la **complejidad funcional**, el **impac
 | **Camilo Aricapa** | **Líder del Proyecto** | **Ventas, Comandas y Facturación POS** | 1. `Pedido`<br>2. `DetallePedido`<br>3. `Pago` | [[RF_requerimientos_funcionales#RF-008\|RF-008]] (CU-08)<br>[[RF_requerimientos_funcionales#RF-010\|RF-010]] (CU-10)<br>[[RF_requerimientos_funcionales#RF-011\|RF-011]] (CU-11)<br>[[RF_requerimientos_funcionales#RF-012\|RF-012]] (CU-12/13) | **Muy Alta (Crítica)** |
 | **Jonnathan Maldonado** | Desarrollador Backend | **Abastecimiento, Inventario e Inteligencia Artificial** | 1. `Proveedor`<br>2. `Compra`<br>3. `DetalleCompra`<br>4. `PrediccionIa` | [[RF_requerimientos_funcionales#RF-007\|RF-007]] (CU-07)<br>[[RF_requerimientos_funcionales#RF-014\|RF-014]] (CU-14) | **Alta** |
 | **Sebastián Flores** | Desarrollador Backend | **Catálogo, Recetas y Materias Primas** | 1. `Categoria`<br>2. `Producto`<br>3. `Insumo`<br>4. `ProductoInsumo` | [[RF_requerimientos_funcionales#RF-005\|RF-005]] (CU-05)<br>[[RF_requerimientos_funcionales#RF-006\|RF-006]] (CU-06) | **Media - Alta** |
-| **Sergio Bermúdez** | Desarrollador Backend | **Seguridad, Identidad (RBAC) y Salón** | 1. `Rol`<br>2. `Empleado`<br>3. `Mesa` | [[RF_requerimientos_funcionales#RF-001\|RF-001]] (CU-01)<br>[[RF_requerimientos_funcionales#RF-002\|RF-002]] (CU-02)<br>[[RF_requerimientos_funcionales#RF-004\|RF-004]] (CU-04)<br>[[RF_requerimientos_funcionales#RF-009\|RF-009]] (CU-09) | **Media (Cimientos)** |
+| **Sergio Bermúdez** | Desarrollador Backend | **Seguridad, Identidad (RBAC) y Salón** | 1. `Rol`<br>2. `Usuario`<br>3. `Mesa` | [[RF_requerimientos_funcionales#RF-001\|RF-001]] (CU-01)<br>[[RF_requerimientos_funcionales#RF-002\|RF-002]] (CU-02)<br>[[RF_requerimientos_funcionales#RF-004\|RF-004]] (CU-04)<br>[[RF_requerimientos_funcionales#RF-009\|RF-009]] (CU-09) | **Media (Cimientos)** |
 
 ---
 
@@ -649,41 +649,38 @@ php artisan make:controller Api/V1/ProductoInsumoController --api
 
 ### 📌 Sergio Bermúdez
 > **Módulo**: Seguridad, Identidad (RBAC) y Salón  
-> **Entidades a Cargo**: `Rol`, `Empleado`, `Mesa`
+> **Entidades a Cargo**: `Rol`, `Usuario`, `Mesa`
 
 ```bash
 # Modelos y Migraciones
 php artisan make:model Rol -m
-php artisan make:model Empleado -m
+php artisan make:model Usuario -m
 php artisan make:model Mesa -m
 
 # Interfaces de Repositorio
-php artisan make:interface Repositories/Contracts/RolRepositoryInterface
-php artisan make:interface Repositories/Contracts/EmpleadoRepositoryInterface
-php artisan make:interface Repositories/Contracts/MesaRepositoryInterface
+php artisan make:interface Interfaces/RolInterface
+php artisan make:interface Interfaces/UsuarioInterface
+php artisan make:interface Interfaces/MesaInterface
 
 # Implementaciones Eloquent de Repositorio
-php artisan make:class Repositories/Eloquent/RolRepository
-php artisan make:class Repositories/Eloquent/EmpleadoRepository
-php artisan make:class Repositories/Eloquent/MesaRepository
+php artisan make:class Repositories/RolRepository
+php artisan make:class Repositories/UsuarioRepository
+php artisan make:class Repositories/MesaRepository
 
 # Servicios de Negocio
 php artisan make:class Services/RolService
-php artisan make:class Services/EmpleadoService
-php artisan make:class Services/AuthService
+php artisan make:class Services/UsuarioService
 php artisan make:class Services/MesaService
 
 # Form Requests
 php artisan make:request RequestRol
-php artisan make:request RequestEmpleado
-php artisan make:request RequestLogin
+php artisan make:request RequestUsuario
 php artisan make:request RequestMesa
 
 # Controladores API
-php artisan make:controller Api/V1/RolController --api
-php artisan make:controller Api/V1/EmpleadoController --api
-php artisan make:controller Api/V1/AuthController
-php artisan make:controller Api/V1/MesaController --api
+php artisan make:controller RolController --api
+php artisan make:controller UsuarioController --api
+php artisan make:controller MesaController --api
 ```
 
 ---

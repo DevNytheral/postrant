@@ -46,8 +46,8 @@ class DetallePedidoService
 
             if (! isset($data['precio_unitario'])) {
                 $precio = null;
-                if (Schema::hasTable('productos')) {
-                    $precio = DB::table('productos')->where('id', $productoId)->value('precio');
+                if (Schema::hasTable('producto')) {
+                    $precio = DB::table('producto')->where('id', $productoId)->value('precio');
                 }
                 $data['precio_unitario'] = $precio ?? 0.00;
             }

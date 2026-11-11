@@ -1,0 +1,12 @@
+info:
+  name: Listar Usuarios
+  type: http
+  seq: 2
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/usuarios'
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
