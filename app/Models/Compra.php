@@ -26,9 +26,14 @@ class Compra extends Model
         return $this->belongsTo(Proveedor::class, 'id_proveedor');
     }
 
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class, 'id_empleado');
+    }
+
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class, 'id_empleado');
+        return $this->usuario();
     }
 
     public function detalles()

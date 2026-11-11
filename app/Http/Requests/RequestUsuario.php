@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class RequestEmpleado extends FormRequest
+class RequestUsuario extends FormRequest
 {
     public function authorize(): bool
     {
@@ -15,7 +15,7 @@ class RequestEmpleado extends FormRequest
     public function rules(): array
     {
         $isUpdate = $this->isMethod('PUT') || $this->isMethod('PATCH');
-        $id = $this->route('empleado') ?? $this->route('id');
+        $id = $this->route('usuario') ?? $this->route('empleado') ?? $this->route('id');
 
         return [
             'nombres' => [
@@ -32,7 +32,7 @@ class RequestEmpleado extends FormRequest
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
                 'max:20',
-                Rule::unique('empleado', 'num_identificacion')->ignore($id),
+                Rule::unique('usuario', 'num_identificacion')->ignore($id),
             ],
             'telefono' => [
                 'nullable',
@@ -43,13 +43,13 @@ class RequestEmpleado extends FormRequest
                 $isUpdate ? 'sometimes' : 'required',
                 'email',
                 'max:150',
-                Rule::unique('empleado', 'correo')->ignore($id),
+                Rule::unique('usuario', 'correo')->ignore($id),
             ],
             'nombre_usuario' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
                 'max:50',
-                Rule::unique('empleado', 'nombre_usuario')->ignore($id),
+                Rule::unique('usuario', 'nombre_usuario')->ignore($id),
             ],
             'password' => [
                 $isUpdate ? 'nullable' : 'required',

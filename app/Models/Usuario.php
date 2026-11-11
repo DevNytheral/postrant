@@ -3,15 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
-class Empleado extends Authenticatable
+class Usuario extends Model
 {
-    use HasFactory, Notifiable, SoftDeletes;
+    use HasFactory, SoftDeletes;
 
-    protected $table = 'empleado';
+    protected $table = 'usuario';
 
     protected $fillable = [
         'nombres',
@@ -24,16 +23,6 @@ class Empleado extends Authenticatable
         'estado',
         'fecha_ingreso',
         'id_rol',
-    ];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    protected $casts = [
-        'fecha_ingreso' => 'date',
-        'password' => 'hashed',
     ];
 
     public function rol()

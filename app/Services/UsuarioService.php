@@ -2,26 +2,26 @@
 
 namespace App\Services;
 
-use App\Interfaces\EmpleadoInterface;
+use App\Interfaces\UsuarioInterface;
 use Illuminate\Support\Facades\Hash;
 
-class EmpleadoService
+class UsuarioService
 {
-    protected EmpleadoInterface $empleadoRepository;
+    protected UsuarioInterface $usuarioRepository;
 
-    public function __construct(EmpleadoInterface $empleadoRepository)
+    public function __construct(UsuarioInterface $usuarioRepository)
     {
-        $this->empleadoRepository = $empleadoRepository;
+        $this->usuarioRepository = $usuarioRepository;
     }
 
     public function getAll()
     {
-        return $this->empleadoRepository->getAll();
+        return $this->usuarioRepository->getAll();
     }
 
     public function getById(int $id)
     {
-        return $this->empleadoRepository->getById($id);
+        return $this->usuarioRepository->getById($id);
     }
 
     public function create(array $data)
@@ -30,7 +30,7 @@ class EmpleadoService
             $data['password'] = Hash::make($data['password']);
         }
 
-        return $this->empleadoRepository->create($data);
+        return $this->usuarioRepository->create($data);
     }
 
     public function update(int $id, array $data)
@@ -41,31 +41,31 @@ class EmpleadoService
             unset($data['password']);
         }
 
-        return $this->empleadoRepository->update($id, $data);
+        return $this->usuarioRepository->update($id, $data);
     }
 
     public function delete(int $id)
     {
-        return $this->empleadoRepository->delete($id);
+        return $this->usuarioRepository->delete($id);
     }
 
     public function findByRol(int $id_rol)
     {
-        return $this->empleadoRepository->findByRol($id_rol);
+        return $this->usuarioRepository->findByRol($id_rol);
     }
 
     public function findByEstado(string $estado)
     {
-        return $this->empleadoRepository->findByEstado($estado);
+        return $this->usuarioRepository->findByEstado($estado);
     }
 
     public function findByIdentificacion(string $identificacion)
     {
-        return $this->empleadoRepository->findByIdentificacion($identificacion);
+        return $this->usuarioRepository->findByIdentificacion($identificacion);
     }
 
     public function findByCorreo(string $correo)
     {
-        return $this->empleadoRepository->findByCorreo($correo);
+        return $this->usuarioRepository->findByCorreo($correo);
     }
 }

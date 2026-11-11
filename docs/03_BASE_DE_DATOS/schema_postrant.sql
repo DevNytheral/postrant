@@ -21,7 +21,7 @@ CREATE TABLE rol (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
--- 2. TABLA: empleado
+-- 2. TABLA: empleado (Entidad conceptual: USUARIO)
 -- -----------------------------------------------------------------------------
 CREATE TABLE empleado (
     id_empleado INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

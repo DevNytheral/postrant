@@ -1,10 +1,10 @@
 info:
-  name: Ver Empleado por ID
+  name: Filtrar por Rol
   type: http
-  seq: 3
+  seq: 4
 http:
   method: GET
-  url: '{{baseUrl}}/api/v1/empleados/1'
+  url: '{{baseUrl}}/api/v1/usuarios/rol/1'
   headers:
   - name: Content-Type
     value: application/json

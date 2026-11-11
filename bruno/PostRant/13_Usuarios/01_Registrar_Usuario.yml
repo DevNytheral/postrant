@@ -1,10 +1,10 @@
 info:
-  name: Registrar Empleado
+  name: Registrar Usuario
   type: http
   seq: 1
 http:
   method: POST
-  url: '{{baseUrl}}/api/v1/empleados'
+  url: '{{baseUrl}}/api/v1/usuarios'
   headers:
   - name: Content-Type
     value: application/json

@@ -1,11 +1,9 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\DetalleCompraController;
 use App\Http\Controllers\DetallePedidoController;
-use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\InsumoController;
 use App\Http\Controllers\MesaController;
 use App\Http\Controllers\PagoController;
@@ -15,6 +13,7 @@ use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProductoInsumoController;
 use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -22,19 +21,23 @@ Route::prefix('v1')->group(function () {
     // Rutas de Sergio Bermúdez (Seguridad, Identidad RBAC y Salón)
     // -------------------------------------------------------------------------
 
-    // Autenticación
-    Route::post('auth/login', [AuthController::class, 'login']);
-
     // Roles (RBAC)
     Route::apiResource('roles', RolController::class);
     Route::get('roles/nombre/{nombre_rol}', [RolController::class, 'findByName']);
 
-    // Empleados
-    Route::apiResource('empleados', EmpleadoController::class);
-    Route::get('empleados/rol/{id_rol}', [EmpleadoController::class, 'findByRol']);
-    Route::get('empleados/estado/{estado}', [EmpleadoController::class, 'findByEstado']);
-    Route::get('empleados/identificacion/{num_identificacion}', [EmpleadoController::class, 'findByIdentificacion']);
-    Route::get('empleados/correo/{correo}', [EmpleadoController::class, 'findByCorreo']);
+    // Usuarios
+    Route::apiResource('usuarios', UsuarioController::class);
+    Route::get('usuarios/rol/{id_rol}', [UsuarioController::class, 'findByRol']);
+    Route::get('usuarios/estado/{estado}', [UsuarioController::class, 'findByEstado']);
+    Route::get('usuarios/identificacion/{num_identificacion}', [UsuarioController::class, 'findByIdentificacion']);
+    Route::get('usuarios/correo/{correo}', [UsuarioController::class, 'findByCorreo']);
+
+    // Compatibilidad retroactiva /empleados
+    Route::apiResource('empleados', UsuarioController::class);
+    Route::get('empleados/rol/{id_rol}', [UsuarioController::class, 'findByRol']);
+    Route::get('empleados/estado/{estado}', [UsuarioController::class, 'findByEstado']);
+    Route::get('empleados/identificacion/{num_identificacion}', [UsuarioController::class, 'findByIdentificacion']);
+    Route::get('empleados/correo/{correo}', [UsuarioController::class, 'findByCorreo']);
 
     // Salón y Mesas
     Route::apiResource('mesas', MesaController::class);
@@ -107,6 +110,7 @@ Route::prefix('v1')->group(function () {
     Route::apiResource('compras', CompraController::class);
     Route::get('compras/proveedor/{id_proveedor}', [CompraController::class, 'getByProveedor']);
     Route::get('compras/empleado/{id_empleado}', [CompraController::class, 'getByEmpleado']);
+    Route::get('compras/usuario/{id_usuario}', [CompraController::class, 'getByEmpleado']);
     Route::get('compras/fecha/{fecha_compra}', [CompraController::class, 'getByFecha']);
     Route::get('compras/factura/{numero_factura_proveedor}', [CompraController::class, 'findByNumeroFactura']);
 

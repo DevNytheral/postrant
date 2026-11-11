@@ -35,6 +35,11 @@ class Pago extends Model
 
     public function cajero()
     {
-        return $this->belongsTo(Empleado::class, 'cajero_id');
+        return $this->belongsTo(Usuario::class, 'cajero_id');
+    }
+
+    public function usuario()
+    {
+        return $this->cajero();
     }
 }

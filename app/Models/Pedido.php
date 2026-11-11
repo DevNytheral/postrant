@@ -28,7 +28,12 @@ class Pedido extends Model
 
     public function mesero()
     {
-        return $this->belongsTo(Empleado::class, 'mesero_id');
+        return $this->belongsTo(Usuario::class, 'mesero_id');
+    }
+
+    public function usuario()
+    {
+        return $this->mesero();
     }
 
     public function detalles()

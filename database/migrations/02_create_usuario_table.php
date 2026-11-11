@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('empleado', function (Blueprint $table) {
+        Schema::create('usuario', function (Blueprint $table) {
             $table->id();
             $table->string('nombres', 100);
             $table->string('apellidos', 100);
@@ -20,7 +20,6 @@ return new class extends Migration
             $table->enum('estado', ['activo', 'inactivo'])->default('activo');
             $table->date('fecha_ingreso');
             $table->unsignedBigInteger('id_rol');
-            $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
 
@@ -30,6 +29,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('empleado');
+        Schema::dropIfExists('usuario');
     }
 };

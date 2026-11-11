@@ -1,10 +1,10 @@
 info:
-  name: Buscar por Correo Electrónico
+  name: Filtrar por Estado
   type: http
-  seq: 7
+  seq: 5
 http:
   method: GET
-  url: '{{baseUrl}}/api/v1/empleados/correo/sergio.bermudez@postrant.com'
+  url: '{{baseUrl}}/api/v1/usuarios/estado/activo'
   headers:
   - name: Content-Type
     value: application/json

@@ -17,8 +17,13 @@ class Rol extends Model
         'descripcion',
     ];
 
+    public function usuarios()
+    {
+        return $this->hasMany(Usuario::class, 'id_rol');
+    }
+
     public function empleados()
     {
-        return $this->hasMany(Empleado::class, 'id_rol');
+        return $this->usuarios();
     }
 }
