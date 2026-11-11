@@ -30,9 +30,7 @@ return new class extends Migration
                 INNER JOIN pedidos pe  ON p.pedido_id  = pe.id
                 INNER JOIN mesa m      ON pe.mesa_id   = m.id
                 INNER JOIN usuario cajero  ON p.cajero_id  = cajero.id
-                INNER JOIN usuario mesero  ON pe.mesero_id = mesero.id
-            WHERE p.deleted_at IS NULL
-              AND pe.deleted_at IS NULL;
+                INNER JOIN usuario mesero  ON pe.mesero_id = mesero.id;
         ");
     }
 
