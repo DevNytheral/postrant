@@ -21,23 +21,23 @@ CREATE TABLE rol (
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
--- 2. TABLA: empleado (Entidad conceptual: USUARIO)
+-- 2. TABLA: usuario
 -- -----------------------------------------------------------------------------
-CREATE TABLE empleado (
-    id_empleado INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE usuario (
+    id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombres VARCHAR(100) NOT NULL,
     apellidos VARCHAR(100) NOT NULL,
     num_identificacion VARCHAR(20) NOT NULL UNIQUE,
     telefono VARCHAR(20) NULL,
     correo VARCHAR(150) NOT NULL UNIQUE,
     nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
     estado ENUM('activo', 'inactivo') NOT NULL DEFAULT 'activo',
     fecha_ingreso DATE NOT NULL,
     id_rol INT UNSIGNED NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_empleado_rol FOREIGN KEY (id_rol) REFERENCES rol(id_rol) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_usuario_rol FOREIGN KEY (id_rol) REFERENCES rol(id_rol) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
@@ -136,10 +136,10 @@ CREATE TABLE compra (
     fecha_compra DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     total_compra DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
     id_proveedor INT UNSIGNED NOT NULL,
-    id_empleado INT UNSIGNED NOT NULL,
+    id_usuario INT UNSIGNED NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_compra_proveedor FOREIGN KEY (id_proveedor) REFERENCES proveedor(id_proveedor) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT fk_compra_empleado FOREIGN KEY (id_empleado) REFERENCES empleado(id_empleado) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_compra_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
@@ -173,7 +173,7 @@ CREATE TABLE pedido (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_pedido_mesa FOREIGN KEY (id_mesa) REFERENCES mesa(id_mesa) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT fk_pedido_mesero FOREIGN KEY (id_mesero) REFERENCES empleado(id_empleado) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_pedido_mesero FOREIGN KEY (id_mesero) REFERENCES usuario(id_usuario) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
@@ -214,7 +214,7 @@ CREATE TABLE pago (
     cliente_nombre VARCHAR(150) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_pago_pedido FOREIGN KEY (id_pedido) REFERENCES pedido(id_pedido) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT fk_pago_cajero FOREIGN KEY (id_cajero) REFERENCES empleado(id_empleado) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_pago_cajero FOREIGN KEY (id_cajero) REFERENCES usuario(id_usuario) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- -----------------------------------------------------------------------------
@@ -233,12 +233,3 @@ CREATE TABLE prediccion_ia (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_prediccion_insumo FOREIGN KEY (id_insumo) REFERENCES insumo(id_insumo) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
-
--- -----------------------------------------------------------------------------
--- ÍNDICES DE RENDIMIENTO Y CONSULTA
--- -----------------------------------------------------------------------------
-CREATE INDEX idx_empleado_correo ON empleado(correo);
-CREATE INDEX idx_pedido_estado_fecha ON pedido(estado, fecha_hora_apertura);
-CREATE INDEX idx_pago_fecha ON pago(fecha_pago);
-CREATE INDEX idx_insumo_stock ON insumo(stock_actual, stock_minimo);
-CREATE INDEX idx_prediccion_fecha ON prediccion_ia(fecha_generacion);
