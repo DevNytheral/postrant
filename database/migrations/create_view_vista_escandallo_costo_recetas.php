@@ -70,7 +70,7 @@ return new class extends Migration
         ");
     }
 
-    //Eliminar la vista al revertir la migración.
+    //Eliminar, la vista al revertir la migración.
      
     public function down(): void
     {
