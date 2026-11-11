@@ -22,7 +22,7 @@ services:
     networks:
       - red_api
   db: 
-    image: postgres:latest
+    image: postgres:17
     container_name: postgres_container
     environment:
       - POSTGRES_DB=postrant
