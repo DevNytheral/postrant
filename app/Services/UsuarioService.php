@@ -35,12 +35,6 @@ class UsuarioService
 
     public function update(int $id, array $data)
     {
-        if (! empty($data['password'])) {
-            $data['password'] = Hash::make($data['password']);
-        } else {
-            unset($data['password']);
-        }
-
         return $this->usuarioRepository->update($id, $data);
     }
 
