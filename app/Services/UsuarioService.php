@@ -35,6 +35,10 @@ class UsuarioService
 
     public function update(int $id, array $data)
     {
+        if (array_key_exists('password', $data) && empty($data['password'])) {
+            unset($data['password']);
+        }
+
         return $this->usuarioRepository->update($id, $data);
     }
 

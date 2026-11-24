@@ -1,3 +1,4 @@
 info:
   name: Insumos
-  seq: 10
+  type: folder
+  seq: 11

@@ -12,8 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        DB::statement('DROP VIEW IF EXISTS vista_estado_restaurante;');
+
         DB::statement("
-            CREATE OR REPLACE VIEW vista_estado_restaurante AS
+            CREATE VIEW vista_estado_restaurante AS
 
             SELECT
                 -- INFORMACION DE LA MESA

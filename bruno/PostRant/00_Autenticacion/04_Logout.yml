@@ -1,0 +1,12 @@
+info:
+  name: Cerrar Sesión (Logout)
+  type: http
+  seq: 4
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/auth/logout'
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: 'Bearer {{token}}'

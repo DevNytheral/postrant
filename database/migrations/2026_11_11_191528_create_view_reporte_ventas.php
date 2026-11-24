@@ -10,8 +10,9 @@ return new class extends Migration
      */
     public function up(): void
     {
+        DB::statement('DROP VIEW IF EXISTS vista_arqueo_ventas_pagos;');
         DB::statement("
-            CREATE OR REPLACE VIEW vista_arqueo_ventas_pagos AS
+            CREATE VIEW vista_arqueo_ventas_pagos AS
             SELECT
                 p.numero_comprobante,
                 pe.codigo                                 AS codigo_pedido,
@@ -39,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement("DROP VIEW IF EXISTS vista_arqueo_ventas_pagos");
+        DB::statement('DROP VIEW IF EXISTS vista_arqueo_ventas_pagos;');
     }
 };
