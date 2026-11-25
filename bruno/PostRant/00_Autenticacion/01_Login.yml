@@ -2,9 +2,10 @@ info:
   name: Iniciar Sesión (Login)
   type: http
   seq: 1
+
 http:
   method: POST
-  url: '{{baseUrl}}/api/v1/auth/login'
+  url: "{{baseUrl}}/api/v1/auth/login"
   headers:
     - name: Content-Type
       value: application/json
@@ -12,4 +13,11 @@ http:
       value: application/json
   body:
     type: json
-    data: '{"login": "admin", "password": "password"}'
+    data: '{"login": "admin@postrant.com", "password": "123456"}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

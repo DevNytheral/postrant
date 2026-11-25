@@ -2,3 +2,7 @@ name: Docker (8000)
 variables:
   - name: baseUrl
     value: http://127.0.0.1:8000
+    description: ""
+  - name: token
+    value: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL3YxL2F1dGgvbG9naW4iLCJpYXQiOjE3OTU2MzQ2NzcsImV4cCI6MTc5NTYzODI3NywibmJmIjoxNzk1NjM0Njc3LCJqdGkiOiJZRzFWZWRLY3RlVmR2M0xqIiwic3ViIjoiMSIsInBydiI6IjU4NzA4NjNkNGE2MmQ3OTE0NDNmYWY5MzZmYzM2ODAzMWQxMTBjNGYiLCJyb2xlIjoiQWRtaW5pc3RyYWRvciIsInVzdWFyaW8iOiJhZG1pbiIsImNvcnJlbyI6ImFkbWluQHBvc3RyYW50LmNvbSJ9.fUXO_oWP0KrbXqndtRJUP4NKrKLeMgA7sK9wPNgAZOw
+    description: ""
