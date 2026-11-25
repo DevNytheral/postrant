@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
-use App\Models\Usuario;
+use App\Services\AuthService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    public function __construct(
+        private AuthService $authService
+    ) {}
+
     /**
      * Iniciar sesión y generar el token JWT.
      */
@@ -18,32 +21,20 @@ class AuthController extends Controller
         $login = $input['login'] ?? $input['correo'] ?? $input['nombre_usuario'];
         $password = $input['password'];
 
-        // Buscar empleado por correo o por nombre_usuario (CU-02)
-        $usuario = Usuario::with('rol')
-            ->where('correo', $login)
-            ->orWhere('nombre_usuario', $login)
-            ->first();
+        $result = $this->authService->login($login, $password);
 
-        // 3a. Credenciales inválidas
-        if (! $usuario || ! Hash::check($password, $usuario->password)) {
+        if (! $result['success']) {
             return response()->json([
-                'status' => 401,
-                'message' => 'Usuario o contraseña incorrectos.',
-            ], 401);
+                'status' => $result['status'],
+                'message' => $result['message'],
+            ], $result['status']);
         }
 
-        // 4a. Cuenta inactiva
-        if ($usuario->estado !== 'activo') {
-            return response()->json([
-                'status' => 403,
-                'message' => 'Cuenta deshabilitada, contacte al administrador.',
-            ], 403);
-        }
-
-        // Generar token JWT con el guard de api
-        $token = auth('api')->login($usuario);
-
-        return $this->respondWithToken($token, $usuario, 'Inicio de sesión exitoso.');
+        return response()->json([
+            'status' => 200,
+            'message' => $result['message'],
+            'data' => $result['data'],
+        ], 200);
     }
 
     /**
@@ -51,25 +42,19 @@ class AuthController extends Controller
      */
     public function me(): JsonResponse
     {
-        $usuario = auth('api')->user();
+        $data = $this->authService->me();
 
-        if (! $usuario) {
+        if (! $data) {
             return response()->json([
                 'status' => 401,
                 'message' => 'No autenticado.',
             ], 401);
         }
 
-        $usuario->loadMissing('rol');
-
         return response()->json([
             'status' => 200,
             'message' => 'Perfil del usuario obtenido correctamente.',
-            'data' => [
-                'usuario' => $usuario,
-                'rol' => $usuario->getRolName(),
-                'permisos' => $usuario->getPermissions(),
-            ],
+            'data' => $data,
         ], 200);
     }
 
@@ -78,7 +63,7 @@ class AuthController extends Controller
      */
     public function logout(): JsonResponse
     {
-        auth('api')->logout();
+        $this->authService->logout();
 
         return response()->json([
             'status' => 200,
@@ -91,39 +76,12 @@ class AuthController extends Controller
      */
     public function refresh(): JsonResponse
     {
-        $newToken = auth('api')->refresh();
-        $usuario = auth('api')->user();
+        $data = $this->authService->refresh();
 
-        if ($usuario) {
-            $usuario->loadMissing('rol');
-        }
-
-        return $this->respondWithToken($newToken, $usuario, 'Token renovado correctamente.');
-    }
-
-    /**
-     * Estructura estándar de respuesta con el token JWT.
-     */
-    protected function respondWithToken(string $token, ?Usuario $usuario, string $message): JsonResponse
-    {
         return response()->json([
             'status' => 200,
-            'message' => $message,
-            'data' => [
-                'access_token' => $token,
-                'token_type' => 'bearer',
-                'expires_in' => auth('api')->factory()->getTTL() * 60,
-                'usuario' => [
-                    'id' => $usuario?->id,
-                    'nombres' => $usuario?->nombres,
-                    'apellidos' => $usuario?->apellidos,
-                    'nombre_usuario' => $usuario?->nombre_usuario,
-                    'correo' => $usuario?->correo,
-                    'estado' => $usuario?->estado,
-                    'rol' => $usuario?->getRolName(),
-                    'permisos' => $usuario?->getPermissions() ?? [],
-                ],
-            ],
+            'message' => 'Token renovado correctamente.',
+            'data' => $data,
         ], 200);
     }
 }

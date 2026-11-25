@@ -2,12 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Requests\RequestCategoria;
 use App\Services\CategoriaService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class CategoriaController extends Controller
+class CategoriaController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index'       => 'categorias.read',
+            'show'        => 'categorias.read',
+            'findByName'  => 'categorias.read',
+            'findByState' => 'categorias.read',
+            'store'       => 'categorias.create',
+            'update'      => 'categorias.update',
+            'destroy'     => 'categorias.delete',
+        ];
+    }
+
     public function __construct(private CategoriaService $categoriaService) {}
 
     public function index(): JsonResponse

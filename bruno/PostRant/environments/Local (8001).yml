@@ -1,5 +1,4 @@
 name: Local (8001)
 variables:
   - name: baseUrl
-    value: http://127.0.0.1:8000
-    description: ""
+    value: http://127.0.0.1:8001
